@@ -1,0 +1,14 @@
+
+####
+#### Compilation
+####
+cc -DNO_UI -Wall -Werror -Wextra -g     kirby.c  -ltps -lSDL2 -lSDL2_ttf -o kirby
+
+####
+#### Test entrée/sortie : test-0
+####
+
+#### Execution
+#### valgrind -q --leak-check=full --error-exitcode=43 ./kirby
+
+==> exitcode: 139
