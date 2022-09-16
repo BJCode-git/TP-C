@@ -1,5 +1,25 @@
 #include <stdio.h>
 
+int getScore(int nb_quilles, int somme){
+
+  if(nb_quilles==1)
+    return somme;
+  else 
+    return nb_quilles;
+}
+
+int newScore(int score, int points){
+  score+= points;
+
+  if(score > 50)
+    score = 25;
+
+  return  score;
+}
+
+int isWin(int score){
+  return score==50;
+}
 
 int main(void) {
   int score = 0;
@@ -24,4 +44,6 @@ int main(void) {
            nbQuilles, sumQuilles, points, score);
   }
   printf("Gagné 🏆 🎉 (en %d lancers)\n", nbLancer);
+
+  return 0;
 }
