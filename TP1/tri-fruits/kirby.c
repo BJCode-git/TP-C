@@ -3,10 +3,11 @@
 
 int main(void){
 
-    createWorld();
+    createWorld(); 
 
     kb_fruit fruit;
 
+    turnLeft(); // rorientation vers le haut
     while(isOnFruit()){
         
         fruit = getFruit();

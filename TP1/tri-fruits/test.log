@@ -24,15 +24,80 @@ WWWWW
 -> 2 1 b
 -> 2 1 a
 Le fruit est une pomme 
-1 a
-7
-2 1 b
-2 1 b
-2 1 b
-2 1 a
-2 1 b
-2 1 a
-2 1 a
+Kirby a déposé la pomme à droite 
+Le fruit est une banane 
+Kirby a déposé la banane à gauche 
+Le fruit est une banane 
+Kirby a déposé la banane à gauche 
+Le fruit est une banane 
+Kirby a déposé la banane à gauche 
+Le fruit est une pomme 
+Kirby a déposé la pomme à droite 
+Le fruit est une banane 
+Kirby a déposé la banane à gauche 
+Le fruit est une pomme 
+Kirby a déposé la pomme à droite 
+Le fruit est une pomme 
+Kirby a déposé la pomme à droite 
+0
+8
+1 1 b
+1 1 b
+1 1 b
+1 1 b
+3 1 a
+3 1 a
+3 1 a
+3 1 a
 2 1
 
-==> exitcode: 1
+==> exitcode: 0
+
+#### Comparaison
+#### diff end
+/tmp/tps-c.out.10754
+LINEC: 10 -
+8
+1 1 b
+1 1 b
+1 1 b
+1 1 b
+3 1 a
+3 1 a
+3 1 a
+3 1 a
+2 1
+
+####
+#### Test entrée/sortie : test-1
+####
+
+#### Execution
+#### valgrind -q --leak-check=full --error-exitcode=43 ./kirby
+fruitInBag : 0
+loaded map of size 5 5
+WWWWW
+W...W
+WWWWW
+-> 2 1 a
+-> 2 1 a
+Le fruit est une pomme 
+Kirby a déposé la pomme à droite 
+Le fruit est une pomme 
+Kirby a déposé la pomme à droite 
+0
+2
+3 1 a
+3 1 a
+2 1
+
+==> exitcode: 0
+
+#### Comparaison
+#### diff end
+/tmp/tps-c.out.10754
+LINEC: 4 -
+2
+3 1 a
+3 1 a
+2 1
