@@ -1,0 +1,38 @@
+
+####
+#### Compilation
+####
+cc -DNO_UI -Wall -Werror -Wextra -g     kirby.c  -ltps -lSDL2 -lSDL2_ttf -o kirby
+
+####
+#### Test entrée/sortie : test-0
+####
+
+#### Execution
+#### valgrind -q --leak-check=full --error-exitcode=43 ./kirby
+fruitInBag : 0
+loaded map of size 5 5
+WWWWW
+W...W
+WWWWW
+-> 2 1 a
+-> 2 1 a
+-> 2 1 b
+-> 2 1 a
+-> 2 1 b
+-> 2 1 b
+-> 2 1 b
+-> 2 1 a
+Le fruit est une pomme 
+1 a
+7
+2 1 b
+2 1 b
+2 1 b
+2 1 a
+2 1 b
+2 1 a
+2 1 a
+2 1
+
+==> exitcode: 1
