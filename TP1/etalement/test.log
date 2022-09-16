@@ -10,5 +10,131 @@ cc -DNO_UI -Wall -Werror -Wextra -g     kirby.c  -ltps -lSDL2 -lSDL2_ttf -o kirb
 
 #### Execution
 #### valgrind -q --leak-check=full --error-exitcode=43 ./kirby
+fruitInBag : 0
+loaded map of size 13 13
+WWWWWWWWWWWWW
+W...........W
+WWWWWWWWWWWWW
+-> 1 1 a
+-> 1 1 a
+-> 1 1 a
+-> 1 1 a
+-> 1 1 a
+-> 1 1 a
+-> 1 1 a
+-> 1 1 a
+0
+8
+2 1 a
+3 1 a
+4 1 a
+5 1 a
+6 1 a
+7 1 a
+8 1 a
+9 1 a
+1 1
 
-==> exitcode: 139
+==> exitcode: 0
+
+#### Comparaison
+#### diff end
+/tmp/tps-c.out.13146
+LINEC: 10 -
+8
+2 1 a
+3 1 a
+4 1 a
+5 1 a
+6 1 a
+7 1 a
+8 1 a
+9 1 a
+1 1
+
+####
+#### Test entrée/sortie : test-1
+####
+
+#### Execution
+#### valgrind -q --leak-check=full --error-exitcode=43 ./kirby
+fruitInBag : 0
+loaded map of size 20 20
+WWWWWWWWWWWWWWWWWWWW
+W..................W
+WWWWWWWWWWWWWWWWWWWW
+-> 1 1 a
+-> 1 1 a
+-> 1 1 a
+-> 1 1 a
+-> 1 1 a
+-> 1 1 a
+-> 1 1 a
+-> 1 1 a
+-> 1 1 a
+-> 1 1 a
+-> 1 1 a
+-> 1 1 a
+0
+12
+2 1 a
+3 1 a
+4 1 a
+5 1 a
+6 1 a
+7 1 a
+8 1 a
+9 1 a
+10 1 a
+11 1 a
+12 1 a
+13 1 a
+1 1
+
+==> exitcode: 0
+
+#### Comparaison
+#### diff end
+/tmp/tps-c.out.13146
+LINEC: 14 -
+12
+2 1 a
+3 1 a
+4 1 a
+5 1 a
+6 1 a
+7 1 a
+8 1 a
+9 1 a
+10 1 a
+11 1 a
+12 1 a
+13 1 a
+1 1
+
+####
+#### Test entrée/sortie : test-2
+####
+
+#### Execution
+#### valgrind -q --leak-check=full --error-exitcode=43 ./kirby
+fruitInBag : 0
+loaded map of size 20 20
+WWWWWWWWWWWWWWWWWWWW
+W..................W
+WWWWWWWWWWWWWWWWWWWW
+-> 1 1 b
+0
+1
+2 1 b
+1 1
+
+==> exitcode: 0
+
+#### Comparaison
+#### diff end
+/tmp/tps-c.out.13146
+LINEC: 3 -
+1
+2 1 b
+1 1

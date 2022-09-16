@@ -2,29 +2,33 @@
 
 int main(void){
 
-    // on récupère tous les fruits sur la première case
+    createWorld();
+
+    // on  va poser une pomme sur une case, tant qu'il y en a sur la première
+    unsigned char n = 1;
     while (isOnFruit())
     {
         getFruit();
-    }
+        
+        // On se déplace jusqu'à atteindre une nouvelle case non atteinte précédemment
+        for(unsigned char i=0; i<n;i++){
+            move();
+        }
 
-    //on vance et dépose un fruit tant qu'on en a
-    while (!bagIsEmpty())
-    {
+        //on pose le fruit & on fait demi-tour
         putFruit();
-        move();
+        turnLeft();turnLeft();
+
+        // on retourne à la première case
+        for(unsigned char i=0; i<n;i++){
+            move();
+        }
+        // on fait demi-tour, prêt à partir
+        turnLeft();turnLeft();
+        n++;
     }
 
-    // on fait demi tour
-    turnLeft();turnLeft();
-
-    //on retourne à la première case
-    while (frontIsClear())
-    {
-        move();
-    }
-    // on refait demi tour pour être dans l'orientation initiale
-    turnLeft();turnLeft();
+    cleanWorld();
     
     return 0;
 }

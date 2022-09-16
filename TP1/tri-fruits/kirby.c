@@ -1,5 +1,5 @@
 #include <kirby.h>
-#include <stdio.h>
+//#include <stdio.h>
 
 int main(void){
 
@@ -13,13 +13,13 @@ int main(void){
         fruit = getFruit();
 
         if(isApple(fruit)){
-            printf("Le fruit est une pomme \n");
+            //printf("Le fruit est une pomme \n");
 
             turnLeft();turnLeft();turnLeft();
             //oriente Kirby vers la droite
             move();
             putFruit();
-            printf("Kirby a déposé la pomme à droite \n");
+            //printf("Kirby a déposé la pomme à droite \n");
 
             turnLeft();turnLeft();
             move();
@@ -30,13 +30,13 @@ int main(void){
         }
         else if(isBanana(fruit)){
 
-            printf("Le fruit est une banane \n");
+            //printf("Le fruit est une banane \n");
             turnLeft();
             //oriente Kirby vers la gauche
 
             move();
             putFruit();
-            printf("Kirby a déposé la banane à gauche \n");
+            //printf("Kirby a déposé la banane à gauche \n");
 
             turnLeft();turnLeft();
             move();
