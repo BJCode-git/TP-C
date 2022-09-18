@@ -17,25 +17,16 @@ W.W...W
 W...WWW
 WWWWWWW
 -> 5 3 a
--1 b 0
-1
-5 3 a
-5 1
+-1 b 1 a
+0
+5 3
 
 ==> exitcode: 0
 
 #### Comparaison
 #### diff end
-/tmp/tps-c.out.11912
+/tmp/tps-c.out.7874
 LINEC: 3 -
-1
-5 3 a
-5 1
-1,3c1,3
-< 1
-< 5 3 a
-< 5 1
----
-> -1 b 1 a
-> 0
-> 5 3
+-1 b 1 a
+0
+5 3

@@ -13,10 +13,43 @@ void retour_arriere(){
     //retour à l'orientation initiale
 }
 
+void turnRight(){
+    turnLeft();turnLeft();
+    turnLeft();
+}
+
 int main(void){
 
     createWorld();
     setSpeed(50);
+
+
+    demi_tour_sur_place();
+    move();move();move();
+
+    turnLeft();
+    move(); move();
+
+    turnRight();
+    move(); 
+
+    turnLeft();
+    move(); move();
+
+    turnLeft();
+    move(); move();
+
+
+    turnLeft();
+    move(); 
+
+    turnRight();
+    move(); move();
+
+    turnLeft(); move();
+
+    getFruit();
+
 
     cleanWorld();
     return 0;
