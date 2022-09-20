@@ -2,24 +2,25 @@
 
 int main(void){
 
-    int n = 0;
-    scanf("%i",&n);
+    unsigned int n = 0;
+    scanf("%u",&n);
     char c ='#';
 
-    for(int i = 0; i<n; i++){
+    for(unsigned int i = 0; i<n; i++){
 
-        for(int j=0; j<n; j++){
+        for(unsigned int j=0; j<n; j++){
             putchar(c);
             if(c =='#')
                 c='.';
             else
                 c='#';
         }
-        putchar('\n');
+        //if(i=!n-1)
+            putchar('\n');
         if(c =='#')
-                c='.';
-            else
-                c='#';
+            c='.';
+        else
+            c='#';
 
     }
 
