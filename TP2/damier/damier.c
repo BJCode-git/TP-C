@@ -5,6 +5,7 @@ int main(void){
     unsigned int n = 0;
     scanf("%u",&n);
     char c ='#';
+    char pair = n%2;
 
     for(unsigned int i = 0; i<n; i++){
 
@@ -17,9 +18,11 @@ int main(void){
         }
         //if(i=!n-1)
             putchar('\n');
-        if(c =='#')
+            //printf("\n c vaut : %c \n",c);
+        
+        if(c =='#' && !pair)
             c='.';
-        else
+        else if(!pair)
             c='#';
 
     }
