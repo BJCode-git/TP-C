@@ -1,12 +1,6 @@
 #include <kirby.h>
 #include <stdio.h>
 
-int is_intersection(){
-  int chemins_possibles = leftIsClear()+ rightIsClear() + frontIsClear();
-  
-  return chemins_possibles > 1;
-}
-
 void turnRight(void){
   turnLeft();turnLeft();turnLeft();
 }
@@ -16,6 +10,35 @@ void demi_tour(void){
   turnLeft();
 }
 
+int main(void){
+  createWorld();
+  setSpeed(50);
+
+  while(!isOnFruit()){
+    
+    if(rightIsClear()){
+        turnRight();
+        goto move;
+    }
+    else if(frontIsClear())
+      goto move;
+    else if(leftIsClear()){
+      turnLeft();
+      goto move;
+    }
+    else
+      demi_tour();
+
+    move: move();
+  }
+  getFruit();
+  
+cleanWorld();
+
+  return 0;
+}
+
+/*
 int main() {
 
   createWorld();
@@ -65,3 +88,4 @@ int main() {
 
   return 0;
 }
+*/
