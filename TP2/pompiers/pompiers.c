@@ -37,7 +37,7 @@ minhaut=min(y1+hauteur1,y2+hauteur2)
 bool intersection(rectangle* a, rectangle* b){
 
     if(a->hauteur==0 || a->largeur==0 || b->largeur==0 || b->hauteur==0)
-        return false;
+        return true;
 
     int maxgauche=max(a->position_x,b->position_x),
         mindroit = min(a->position_x+a->largeur,b->position_x+b->largeur),
