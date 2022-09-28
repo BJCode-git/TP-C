@@ -27,7 +27,7 @@ touch "$LOG"
 
 annoncer "Compilation"
 rm -f $TARGET
-gcc $TARGET.c -o $TARGET -Wall -Wextra -Werror >> $LOG 2>&1 || fail
+gcc $TARGET.c -o $TARGET -Wall -Wextra  >> $LOG 2>&1 || fail
 coloredEcho "OK" green
 
 

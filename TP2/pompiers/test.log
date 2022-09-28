@@ -23,40 +23,13 @@ NON
 
 #### Execution
 #### valgrind -q --leak-check=full --error-exitcode=43 ./pompiers
-NON
-
-==> exitcode: 0
-
-#### Comparaison
-#### diff
-
-####
-#### Test entrée/sortie : test-2
-####
-
-#### Execution
-#### valgrind -q --leak-check=full --error-exitcode=43 ./pompiers
-NON
-NON
-NON
 OUI
-NON
-NON
-NON
-NON
-NON
-NON
 
 ==> exitcode: 0
 
 #### Comparaison
 #### diff
-4a5
-> OUI
-8,10c9,10
-< NON
-< NON
-< NON
+1c1
+< OUI
 ---
-> OUI
-> OUI
+> NON

@@ -18,26 +18,34 @@ void print(rectangle *a, rectangle* b){
     printf("(%i,%i,%i,%i) \n",b->position_x,b->position_y,b->largeur,b->hauteur);
 }
 
-bool est_compris(int position, int borne_inf, int borne_sup){
-    if( borne_inf <= position && position < borne_sup)
+bool appartient(int x, int y,rectangle *r){
+    if( r->position_x <= x && x < (r->position_x + r->largeur) &&
+        r->position_y <= y && y < (r->position_y + r->hauteur)
+        )
         return true;
     return false;
 }
 
 bool intersection(rectangle* a, rectangle* b){
 
-    if( est_compris(b->position_x, a->position_x, a->position_x + a->largeur)==true
-        &&
-        est_compris(b->position_y, a->position_y, a->position_y + a->hauteur)==true
+    if( appartient(b->position_x, b->position_y,a)==true
+        ||
+        appartient(b->position_x+b->largeur, b->position_y, a)==true
+        ||
+        appartient(b->position_x, b->position_y+b->hauteur, a)==true
+        ||
+        appartient(b->position_x+b->largeur, b->position_y+b->hauteur, a)==true
     )
         return true;
-
-
-    else if( est_compris(a->position_x, b->position_x, b->position_x +b->largeur)==true
-        &&
-        est_compris(a->position_y, b->position_y, b->position_y +b->hauteur)==true)
+    
+    else if(appartient(a->position_x, a->position_y,b)==true
+        ||
+        appartient(a->position_x+a->largeur, b->position_y, b)==true
+        ||
+        appartient(a->position_x, a->position_y+a->hauteur, b)==true
+        ||
+        appartient(a->position_x+a->largeur, a->position_y+a->hauteur, b)==true)
         return true;
-
     else
         return false;
 
