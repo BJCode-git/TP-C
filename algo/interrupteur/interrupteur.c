@@ -44,25 +44,28 @@ void modifier_etat_apres_claquement(II *i,Etat courant_recu){
 
 }
 
+ typedef unsigned long long int ull;
+
 int main(void){
 
 
-    unsigned long long int N =0;
-    unsigned long long int K =0;
-    
+    ull N =0;
+    ull K =0;
     
     scanf("%llu",&N);
     scanf("%llu",&K);
-    /*
+
     unsigned long long int mod = 1<<N;
     mod--;
+
 
     if(K!=0 && K%mod==0)
         printf("ON");
     else
         printf("OFF");
-    */
     
+    
+    /*
     
     II *tab=NULL;
 
@@ -96,8 +99,8 @@ int main(void){
 
 
     free(tab);
-    
 
-   
+    */
+      
     return 0;
 }
