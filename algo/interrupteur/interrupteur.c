@@ -6,7 +6,7 @@
 
  typedef long long int ull;
 
- ull power(ull x,ull n){
+ int power(int x,int n){
     if (n==0)
         return 1;
     else
@@ -20,29 +20,26 @@
         d -=k;
     }
 
-    if( d< 0)
-        d =-d;
-
     return d;
  }
 
 int main(void){
 
 
-    ull N =0;
-    ull K =0;
+    ull N = 0;
+    ull K = 0 ;
     
-    scanf("%lli",&N);
-    scanf("%lli",&K);
+    scanf("%lld",&N);
+    scanf("%lld",&K);
 
-    ull mod = power(2,N)-1;
+    int mod = power(2,N)-1;
 
     /*
-    unsigned long long int mod = 1<<N;
+    ull mod = 1<< N;
     mod--;*/
 
 
-    if(K!=0 && reste_division(K,mod)==0)
+    if(K!=0 && K%mod==0)
         printf("ON");
     else
         printf("OFF");
