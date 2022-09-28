@@ -8,6 +8,7 @@ int main(void) {
 
     // Appeler la fonction minmax
     // ....
+    minmax(tn,7,&min,&max);
 
 
 
