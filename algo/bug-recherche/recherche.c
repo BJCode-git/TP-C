@@ -8,7 +8,7 @@ typedef struct moteurs_recherche{
     unsigned int derniere_occurence;
 } moteurs_recherche;
 
-long int recherche_et_incremente(char* nom, unsigned int position,moteurs_recherche *tab, unsigned int taille){
+unsigned int recherche_et_incremente(char* nom, unsigned int position,moteurs_recherche *tab, unsigned int taille){
     for(unsigned int i=0; i<taille;i++){
         if(strcmp(nom,tab[i].nom)==0){
             tab[i].derniere_occurence=position;
@@ -19,26 +19,51 @@ long int recherche_et_incremente(char* nom, unsigned int position,moteurs_recher
     return 0;   
 }
 
-unsigned int recherche_min_derniere_occ(moteurs_recherche *tab, unsigned int taille_tab,unsigned int *tab_recherches,unsigned int n_recherches){
-    unsigned int min = n_recherches;
+long int recherche_min_derniere_occ(moteurs_recherche *tab, unsigned int taille_tab,unsigned int *tab_recherches,unsigned int n_recherches,unsigned int *compteur){
+    
+    unsigned int min = n_recherches-1;
+    long int i = 0;
+    unsigned int nb_moteurs_trouves = 0;
+    unsigned int indice_moteur_min = 0;
 
     for(unsigned int i=0; i< taille_tab;i++){
-        if(tab[i].derniere_occurence < min)
+
+        
+
+        if(tab[i].derniere_occurence < min){
             min = tab[i].derniere_occurence;
-        tab[i].derniere_occurence=n_recherches+1;
+            indice_moteur_min = i;
+
+        }
+
+        tab[i].derniere_occurence=n_recherches;
     }
 
-    unsigned int nb_moteurs_trouves = 0;
-    for(long int i= (long int) min+1;i>=0;i--){
-        if(tab[tab_recherches[i]].derniere_occurence==n_recherches+1){
+    if(min==0)
+        return 0;
+
+
+    (*compteur)++;
+    
+    for( i = min;i>0;i--){
+
+        if(tab[tab_recherches[i]].derniere_occurence==n_recherches){
+
             tab[tab_recherches[i]].derniere_occurence = i;
             nb_moteurs_trouves++;
+
         }
-        if(nb_moteurs_trouves==taille_tab)
+
+        if(nb_moteurs_trouves == taille_tab)
             break;
     }
 
-    return nb_moteurs_trouves;
+    /*
+    if(i==0 && tab_recherches[0] == indice_moteur_min)
+        (*compteur)++;
+    */
+   
+    return i;
 }
 
 int main(void){
@@ -105,13 +130,12 @@ int main(void){
 
     //printf("Recherches stockées OK \n");
 
-    unsigned int n_min_moteurs=0;
+    unsigned int compteur=0;
     //printf("\n recherche_min_derniere_occ retour = %u \n",recherche_min_derniere_occ(tab,n_moteurs,tab_recherches,n_recherche));
-    while(recherche_min_derniere_occ(tab,n_moteurs,tab_recherches,n_recherche)==n_moteurs){
-        n_min_moteurs++;
-
+    while(recherche_min_derniere_occ(tab,n_moteurs,tab_recherches,n_recherche,&compteur)!=0){
+ 
     }
-    printf("%u",n_min_moteurs);
+    printf("%u",compteur);
 
     for(unsigned int i=0; i<n_moteurs;i++){
 

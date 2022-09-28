@@ -2,10 +2,10 @@
 ####
 #### Compilation
 ####
-recherche.c: In function ‘recherche_et_incremente’:
-recherche.c:19:1: warning: control reaches end of non-void function [-Wreturn-type]
-   19 | }
-      | ^
+recherche.c: In function ‘recherche_min_derniere_occ’:
+recherche.c:27:18: warning: variable ‘indice_moteur_min’ set but not used [-Wunused-but-set-variable]
+   27 |     unsigned int indice_moteur_min = 0;
+      |                  ^~~~~~~~~~~~~~~~~
 
 ####
 #### Test entrée/sortie : test-0
@@ -13,7 +13,80 @@ recherche.c:19:1: warning: control reaches end of non-void function [-Wreturn-ty
 
 #### Execution
 #### valgrind -q --leak-check=full --error-exitcode=43 ./recherche
-Moteurs OK
-Recherches stockées OK
 0
-==> exitcode: 43
+==> exitcode: 0
+
+#### Comparaison
+#### diff
+
+####
+#### Test entrée/sortie : test-1
+####
+
+#### Execution
+#### valgrind -q --leak-check=full --error-exitcode=43 ./recherche
+1
+==> exitcode: 0
+
+#### Comparaison
+#### diff
+
+####
+#### Test entrée/sortie : test-2
+####
+
+#### Execution
+#### valgrind -q --leak-check=full --error-exitcode=43 ./recherche
+1
+==> exitcode: 0
+
+#### Comparaison
+#### diff
+
+####
+#### Test entrée/sortie : test-3
+####
+
+#### Execution
+#### valgrind -q --leak-check=full --error-exitcode=43 ./recherche
+2
+==> exitcode: 0
+
+#### Comparaison
+#### diff
+
+####
+#### Test entrée/sortie : test-4
+####
+
+#### Execution
+#### valgrind -q --leak-check=full --error-exitcode=43 ./recherche
+1
+==> exitcode: 0
+
+#### Comparaison
+#### diff
+
+####
+#### Test entrée/sortie : test-5
+####
+
+#### Execution
+#### valgrind -q --leak-check=full --error-exitcode=43 ./recherche
+0
+==> exitcode: 0
+
+#### Comparaison
+#### diff
+
+####
+#### Test entrée/sortie : test-6
+####
+
+#### Execution
+#### valgrind -q --leak-check=full --error-exitcode=43 ./recherche
+11
+==> exitcode: 0
+
+#### Comparaison
+#### diff

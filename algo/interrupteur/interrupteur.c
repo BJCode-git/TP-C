@@ -1,50 +1,30 @@
 #include <stdlib.h>
 #include <stdio.h>
-#include <math.h>
+//#include "interrupteur.h"
 
-typedef enum Etat{
-    OFF=0,
-    ON=1
-}Etat;
 
-typedef struct II{
-    Etat etat;
-    Etat courant_sortie;
-}II;
 
-void print(II *i){
-    if(i->etat == OFF)
-        printf(" \t Etat : OFF \n");
+ typedef long long int ull;
+
+ ull power(ull x,ull n){
+    if (n==0)
+        return 1;
     else
-        printf(" \t Etat : ON \n");
+        return x*power(x,n-1);
+ }
 
-    if(i->courant_sortie == OFF)
-        printf(" \t Sortie : OFF \n");
-    else
-        printf(" \t Sortie : ON \n");
-}
+ ull reste_division(ull d, ull k){
 
-void modifier_etat_apres_claquement(II *i,Etat courant_recu){
-    courant_recu = courant_recu;
 
-    // Inversion après claquement si courant
-    if(courant_recu == ON  && i->etat==ON){
-        i->etat=OFF;
-    }
-    else if(courant_recu == ON  && i->etat==OFF){
-        i->etat=ON;
+    while(d>=k){
+        d -=k;
     }
 
-    // Modification courant 
-    if(courant_recu  == ON && i->etat == ON)
-        i->courant_sortie = ON;
-    else if(courant_recu  == ON && i->etat == OFF)
-        i->courant_sortie = OFF;
-    
+    if( d< 0)
+        d =-d;
 
-}
-
- typedef unsigned long long int ull;
+    return d;
+ }
 
 int main(void){
 
@@ -52,14 +32,17 @@ int main(void){
     ull N =0;
     ull K =0;
     
-    scanf("%llu",&N);
-    scanf("%llu",&K);
+    scanf("%lli",&N);
+    scanf("%lli",&K);
 
+    ull mod = power(2,N)-1;
+
+    /*
     unsigned long long int mod = 1<<N;
-    mod--;
+    mod--;*/
 
 
-    if(K!=0 && K%mod==0)
+    if(K!=0 && reste_division(K,mod)==0)
         printf("ON");
     else
         printf("OFF");
