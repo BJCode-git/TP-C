@@ -1,0 +1,9 @@
+
+####
+#### Compilation
+####
+cc     majuscules.c   -o majuscules
+
+####
+#### Test 1
+####
