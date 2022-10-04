@@ -3,49 +3,107 @@
 //#include "interrupteur.h"
 
 
+ typedef unsigned long int ull;
 
- typedef long long int ull;
-
- int power(int x,int n){
-    if (n==0)
-        return 1;
-    else
-        return x*power(x,n-1);
- }
-
- ull reste_division(ull d, ull k){
-
-
-    while(d>=k){
-        d -=k;
-    }
-
-    return d;
- }
-
+ 
 int main(void){
 
 
     ull N = 0;
     ull K = 0 ;
     
-    scanf("%lld",&N);
-    scanf("%lld",&K);
+    
+    scanf("%lu",&N);
+    scanf("%lu",&K);
+    
 
-    int mod = power(2,N)-1;
-
-    /*
-    ull mod = 1<< N;
-    mod--;*/
+    ull mod = 1<<  N;
+    mod--;
 
 
     if(K!=0 && K%mod==0)
         printf("ON");
     else
         printf("OFF");
+
+    //fclose(fichier);
+      
+    return 0;
+}
+
+/* Méthode mathématiques
+    ull mod = 1<< N;
+    mod--;
+
+
+    if(K!=0 && K%mod==0)
+        printf("ON");
+    else
+        printf("OFF");
+*/
+
+/* Alternative
+
+     typedef enum Etat{
+    OFF=0,
+    ON=1
+}Etat;
+
+void switch_courant(Etat *courant){
+    if(*courant==OFF)
+        *courant=ON;
+    else
+        *courant=OFF;
+}
+
+void allume_interrupteur(Etat courant_entree, ull *dernier_interrupteur_actif, ull nb_interrupteur){
+    if(courant_entree==OFF)
+        return;
+    else if(nb_interrupteur==*dernier_interrupteur_actif)
+        *dernier_interrupteur_actif = 0;
+    else
+        (*dernier_interrupteur_actif)++;
+
+}
+
+    ull mod = 0;
+
+    if(K==0){
+        printf("OFF");
+        goto end;
+    }
+        
+
+    mod = 1<<N;
+    mod--;
+    K=K%mod;
+
+    if(K==0){
+        printf("ON");
+        goto end;
+    }
+
+    ull dernier_interrupteur_actif=0;
+    Etat courant = OFF;
+
+    for(ull k=0;k<K;k++){
+        switch_courant(&courant);
+        allume_interrupteur(courant,&dernier_interrupteur_actif,N);
+        
+    }
+
     
-    
-    /*
+    if(courant==ON && dernier_interrupteur_actif == N)
+        printf("ON");
+    else 
+        printf("OFF");
+
+    end:
+
+    */
+
+
+/* Méthode naive
     
     II *tab=NULL;
 
@@ -81,6 +139,3 @@ int main(void){
     free(tab);
 
     */
-      
-    return 0;
-}

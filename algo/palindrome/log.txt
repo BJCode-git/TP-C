@@ -1,0 +1,24 @@
+buffer : aba
+
+taille : 3
+taille après copy : 3 
+mot : aba
+Sortie : OUI 
+buffer : aaabaa
+
+taille : 6
+taille après copy : 6 
+mot : aaabaa
+Sortie : NON 
+buffer : abceddecba
+
+taille : 10
+taille après copy : 10 
+mot : abceddecba
+Sortie : OUI 
+buffer : Lieur a Rueil
+
+taille : 13
+taille après copy : 11 
+mot : lieur
+Sortie : NON 

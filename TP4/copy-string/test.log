@@ -1,0 +1,39 @@
+
+####
+#### Compilation
+####
+
+####
+#### Tests
+####
+==14040== Conditional jump or move depends on uninitialised value(s)
+==14040==    at 0x109340: test_example_1 (in /home/julien/Cours/C/MesExercicesC/TP4/copy-string/tests)
+==14040==    by 0x1096E4: main (in /home/julien/Cours/C/MesExercicesC/TP4/copy-string/tests)
+==14040== 
+==14040== Conditional jump or move depends on uninitialised value(s)
+==14040==    at 0x483C9F5: free (in /usr/lib/x86_64-linux-gnu/valgrind/vgpreload_memcheck-amd64-linux.so)
+==14040==    by 0x10937E: test_example_1 (in /home/julien/Cours/C/MesExercicesC/TP4/copy-string/tests)
+==14040==    by 0x1096E4: main (in /home/julien/Cours/C/MesExercicesC/TP4/copy-string/tests)
+==14040== 
+==14040== Use of uninitialised value of size 8
+==14040==    at 0x483FED7: strcmp (in /usr/lib/x86_64-linux-gnu/valgrind/vgpreload_memcheck-amd64-linux.so)
+==14040==    by 0x1093EC: test_example_2 (in /home/julien/Cours/C/MesExercicesC/TP4/copy-string/tests)
+==14040==    by 0x109712: main (in /home/julien/Cours/C/MesExercicesC/TP4/copy-string/tests)
+==14040== 
+test_example_1
+Done
+test_example_2
+Error 
+assertion failed: strcmp(str1, str2) == 0 [ FAILED ]
+==14040== 14 (8 direct, 6 indirect) bytes in 1 blocks are definitely lost in loss record 3 of 4
+==14040==    at 0x483B7F3: malloc (in /usr/lib/x86_64-linux-gnu/valgrind/vgpreload_memcheck-amd64-linux.so)
+==14040==    by 0x109267: copy (in /home/julien/Cours/C/MesExercicesC/TP4/copy-string/tests)
+==14040==    by 0x109338: test_example_1 (in /home/julien/Cours/C/MesExercicesC/TP4/copy-string/tests)
+==14040==    by 0x1096E4: main (in /home/julien/Cours/C/MesExercicesC/TP4/copy-string/tests)
+==14040== 
+==14040== 14 (8 direct, 6 indirect) bytes in 1 blocks are definitely lost in loss record 4 of 4
+==14040==    at 0x483B7F3: malloc (in /usr/lib/x86_64-linux-gnu/valgrind/vgpreload_memcheck-amd64-linux.so)
+==14040==    by 0x109267: copy (in /home/julien/Cours/C/MesExercicesC/TP4/copy-string/tests)
+==14040==    by 0x1093D9: test_example_2 (in /home/julien/Cours/C/MesExercicesC/TP4/copy-string/tests)
+==14040==    by 0x109712: main (in /home/julien/Cours/C/MesExercicesC/TP4/copy-string/tests)
+==14040== 

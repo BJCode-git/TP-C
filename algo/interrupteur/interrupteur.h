@@ -2,7 +2,7 @@
 #define INTERRUPTEUR
 #include <stdio.h>
 
-    typedef enum Etat{
+typedef enum Etat{
     OFF=0,
     ON=1
 }Etat;
