@@ -3,50 +3,55 @@
 
 #include <stdlib.h>
 #include <stdio.h> 
+#include <string.h>
 
 //char* removeLetter(char *s, char c);
 
-char* removeLetter(char *source, char c){
+char* removeLetter(const char *source, char c){
 
     if(source==NULL)
         return NULL;
 
-
-    unsigned int i=0,j=0;
-    unsigned int n=0;
+    FILE *f=fopen("log.txt","a");
+    unsigned int j=0;
+    unsigned int n=0,ns = strlen(source);
 
     char *retour=NULL;
 
-    while(source[i]!='\0'){
+    for(unsigned int i=0;i<=ns;i++){
         if(source[i]!=c)
             n++;
-        i++;
     }
 
-    retour = (char *) malloc(7);
+    retour = (char *) malloc(n*sizeof(char));
 
 
     if(retour == NULL)
-        return NULL;
-
-    retour[n-1]='\0';
-
-    i=0; j=0;
+        goto end;
 
 
-     while(source[i]!='\0'){
-        //printf("source[%i] = %c",i,source[i]);
-        if(source[j]!=c){
+    j=0;
+    for(unsigned int i=0;i<=ns;i++){
+        fprintf(f,"source[%i] = %c",i,source[i]);
+        if(source[i]!=c){
+            retour[j] =0;
             retour[j]=source[i];
             j++;
         }
-        i++;
     }
-    
 
-    printf("entree : %s et %c \n",source,c);
-    printf("sortie : %s , avec n = % i \n",retour,n);
+    /*
+    if(ns!=strlen(retour)){
+        free(retour);
+        retour=NULL;
+        goto end;
+    }*/
 
+    fprintf(f,"entree : %s et %c , taille=%u \n",source,c,ns);
+    fprintf(f,"sortie : %s , avec n = % i et len =%lu \n \n",retour,n,strlen(retour));
+
+end:
+    fclose(f);
     return retour;
 
 }

@@ -1,0 +1,8 @@
+
+####
+#### Compilation
+####
+tests.c:4:10: fatal error: remove-letter.h: Aucun fichier ou dossier de ce type
+    4 | #include "remove-letter.h"
+      |          ^~~~~~~~~~~~~~~~~
+compilation terminated.

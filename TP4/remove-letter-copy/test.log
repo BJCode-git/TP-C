@@ -6,27 +6,15 @@
 ####
 #### Execution
 ####
-==21711== Conditional jump or move depends on uninitialised value(s)
-==21711==    at 0x483EF58: strlen (in /usr/lib/x86_64-linux-gnu/valgrind/vgpreload_memcheck-amd64-linux.so)
-==21711==    by 0x48DAD14: __vfprintf_internal (vfprintf-internal.c:1688)
-==21711==    by 0x48C3D3E: printf (printf.c:33)
-==21711==    by 0x109354: removeLetter (remove-letter.h:48)
-==21711==    by 0x109432: test_example_1 (tests.c:20)
-==21711==    by 0x109832: main (tests.c:66)
-==21711== 
-==21711== Conditional jump or move depends on uninitialised value(s)
-==21711==    at 0x483FEF7: strcmp (in /usr/lib/x86_64-linux-gnu/valgrind/vgpreload_memcheck-amd64-linux.so)
-==21711==    by 0x109491: test_example_1 (tests.c:22)
-==21711==    by 0x109832: main (tests.c:66)
-==21711== 
-==21711== Conditional jump or move depends on uninitialised value(s)
-==21711==    at 0x109494: test_example_1 (tests.c:22)
-==21711==    by 0x109832: main (tests.c:66)
-==21711== 
 test_error_malloc
 Done
-entree : Hello et e 
-sortie : H , avec n =  4 
 test_example_1
-Error 
-assertion failed: strcmp(str2, "Hllo") == 0 [ FAILED ]
+Done
+test_example_2
+Done
+test_example_3
+Done
+test_example_4
+Done
+test_example_5
+Done

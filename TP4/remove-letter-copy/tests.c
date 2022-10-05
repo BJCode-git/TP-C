@@ -28,7 +28,7 @@ void test_example_2(void)
   __remaining_alloc = -1;
   char str[] = "Hello";
   char *str2 = removeLetter(str, 'l');
-  //str[0] = '\0';
+  str[0] = '\0';
   tps_assert(strcmp(str2, "Heo") == 0);
   free(str2);
 }
