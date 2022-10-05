@@ -1,6 +1,5 @@
 #include <stdlib.h>
 #include <stdio.h>
-#include <string.h>
 
 typedef unsigned char uchar;
 
@@ -22,7 +21,7 @@ uchar len(char *s){
     uchar l =0;
     while(s[l]!='\0')
         l++;
-    return l-1;
+    return l;
 }
 
 
@@ -77,6 +76,7 @@ int main(int argc, char **argv){
         
         fprintf(f,"argument en entree \n");
         l = len(argv[1]);
+        fprintf(f,"taille : %i\n",l);
         //printf(f,"buffer : %s",argv[1]);
 
         mot = (char *) malloc(sizeof(char)*(l+1));
