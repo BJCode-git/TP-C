@@ -1,24 +1,59 @@
 buffer : aba
-
 taille : 3
 taille après copy : 3 
 mot : aba
 Sortie : OUI 
-buffer : aaabaa
 
+buffer : aaabaa
 taille : 6
 taille après copy : 6 
 mot : aaabaa
 Sortie : NON 
-buffer : abceddecba
 
+buffer : abceddecba
 taille : 10
 taille après copy : 10 
 mot : abceddecba
 Sortie : OUI 
-buffer : Lieur a Rueil
 
+buffer : Lieur a Rueil
 taille : 13
 taille après copy : 11 
-mot : lieur
+mot : lieurarueil
+Sortie : OUI 
+
+buffer : a
+taille : 1
+taille après copy : 1 
+mot : a
+Sortie : OUI 
+
+buffer : Le chevalier delibere
+taille : 21
+taille après copy : 19 
+mot : lechevalierdelibere
 Sortie : NON 
+
+buffer : Go hang a salami, I'm a lasagna hog
+taille : 35
+taille après copy : 26 
+mot : gohangasalamiimalasagnahog
+Sortie : OUI 
+
+buffer : aaaba a
+taille : 7
+taille après copy : 6 
+mot : aaabaa
+Sortie : NON 
+
+buffer : Did Hannah see bees ? Hannah did !
+taille : 34
+taille après copy : 25 
+mot : didhannahseebeeshannahdid
+Sortie : OUI 
+
+argument en entree 
+taille après copy : 2 
+mot : ab
+Sortie : NON 
+

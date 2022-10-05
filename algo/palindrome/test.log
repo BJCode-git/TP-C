@@ -45,5 +45,73 @@ OUI
 
 #### Execution
 #### valgrind -q --leak-check=full --error-exitcode=43 ./palindrome
+OUI
+==> exitcode: 0
+
+#### Comparaison
+#### diff
+
+####
+#### Test entrée/sortie : test-4
+####
+
+#### Execution
+#### valgrind -q --leak-check=full --error-exitcode=43 ./palindrome
+OUI
+==> exitcode: 0
+
+#### Comparaison
+#### diff
+
+####
+#### Test entrée/sortie : test-5
+####
+
+#### Execution
+#### valgrind -q --leak-check=full --error-exitcode=43 ./palindrome
 NON
-==> exitcode: 43
+==> exitcode: 0
+
+#### Comparaison
+#### diff
+
+####
+#### Test entrée/sortie : test-6
+####
+
+#### Execution
+#### valgrind -q --leak-check=full --error-exitcode=43 ./palindrome
+OUI
+==> exitcode: 0
+
+#### Comparaison
+#### diff
+
+####
+#### Test entrée/sortie : test-7
+####
+
+#### Execution
+#### valgrind -q --leak-check=full --error-exitcode=43 ./palindrome
+NON
+==> exitcode: 0
+
+#### Comparaison
+#### diff
+
+####
+#### Test entrée/sortie : test-8
+####
+
+#### Execution
+#### valgrind -q --leak-check=full --error-exitcode=43 ./palindrome
+OUI
+==> exitcode: 0
+
+#### Comparaison
+#### diff
+
+####
+#### Test bonus
+####
+NON
