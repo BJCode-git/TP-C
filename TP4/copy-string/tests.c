@@ -1,6 +1,8 @@
 #include <stdio.h>
-#include "copy.h"
+ #include <stdlib.h>
 #include "tps_unit_test.h"
+#include "copy.h"
+
 
 
 TEST_INIT_GLOBAL 
@@ -20,8 +22,11 @@ void test_example_2(void)
   char str1[] = "test2";
   char *str2;
   copy(str1, &str2);
+  FILE *f= fopen("log.txt","a");
+  fprintf(f,"Cmp \"%s\" et \"%s\"\n \n",str1,str2);
   tps_assert(strcmp(str1, str2) == 0);
   tps_assert(str1 != str2);
+  fclose(f);
   free(str2);
 }
 
@@ -31,8 +36,10 @@ void test_example_3(void)
   char str1[] = "";
   char *str2;
   copy(str1, &str2);
+  
   tps_assert(strcmp(str1, str2) == 0);
   tps_assert(str1 != str2);
+  
   free(str2);
 }
 
@@ -49,7 +56,7 @@ void test_example_4(void)
 
 int main(void) {
 
-  TEST(test_example_1);
+  //TEST(test_example_1);
   TEST(test_example_2);
   TEST(test_example_3);
   TEST(test_example_4);

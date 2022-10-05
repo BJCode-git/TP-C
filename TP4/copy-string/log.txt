@@ -1,0 +1,357 @@
+Entree : test2 
+Taille entree : 5 
+CH2 alloué 
+CH2[0] alloué 
+	 valeur de ch1[0] = 116 
+	 valeur de ch1[1] = 101 
+	 valeur de ch1[2] = 115 
+	 valeur de ch1[3] = 116 
+	 valeur de ch1[4] = 50 
+	 valeur de ch1[5] = 0 
+	 valeur de ch2[0] = 116 
+	 valeur de ch2[1] = 101 
+	 valeur de ch2[2] = 115 
+	 valeur de ch2[3] = 116 
+	 valeur de ch2[4] = 50 
+	 valeur de ch2[5] = 0 
+Taille copie : 5 
+Sortie : test2 
+Comparaison  : FALSE 
+Comparaison2  : TRUE 
+
+
+Cmp "test2" et ""
+ 
+Entree : test2 
+Taille entree : 5 
+CH2[0] alloué 
+	 valeur de ch1[0] = 116 
+	 valeur de ch1[1] = 101 
+	 valeur de ch1[2] = 115 
+	 valeur de ch1[3] = 116 
+	 valeur de ch1[4] = 50 
+	 valeur de ch1[5] = 0 
+	 valeur de ch2[0] = 116 
+	 valeur de ch2[1] = 101 
+	 valeur de ch2[2] = 115 
+	 valeur de ch2[3] = 116 
+	 valeur de ch2[4] = 50 
+	 valeur de ch2[5] = 0 
+Taille copie : 5 
+Sortie : test2 
+Comparaison  : FALSE 
+Comparaison2  : FALSE 
+
+
+Cmp "test2" et "test2"
+ 
+Entree :  
+Taille entree : 0 
+CH2[0] alloué 
+	 valeur de ch1[0] = 0 
+	 valeur de ch2[0] = 0 
+Taille copie : 0 
+Sortie :  
+Comparaison  : FALSE 
+Comparaison2  : FALSE 
+
+
+Entree : aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa 
+Taille entree : 144 
+CH2[0] alloué 
+	 valeur de ch1[0] = 97 
+	 valeur de ch1[1] = 97 
+	 valeur de ch1[2] = 97 
+	 valeur de ch1[3] = 97 
+	 valeur de ch1[4] = 97 
+	 valeur de ch1[5] = 97 
+	 valeur de ch1[6] = 97 
+	 valeur de ch1[7] = 97 
+	 valeur de ch1[8] = 97 
+	 valeur de ch1[9] = 97 
+	 valeur de ch1[10] = 97 
+	 valeur de ch1[11] = 97 
+	 valeur de ch1[12] = 97 
+	 valeur de ch1[13] = 97 
+	 valeur de ch1[14] = 97 
+	 valeur de ch1[15] = 97 
+	 valeur de ch1[16] = 97 
+	 valeur de ch1[17] = 97 
+	 valeur de ch1[18] = 97 
+	 valeur de ch1[19] = 97 
+	 valeur de ch1[20] = 97 
+	 valeur de ch1[21] = 97 
+	 valeur de ch1[22] = 97 
+	 valeur de ch1[23] = 97 
+	 valeur de ch1[24] = 97 
+	 valeur de ch1[25] = 97 
+	 valeur de ch1[26] = 97 
+	 valeur de ch1[27] = 97 
+	 valeur de ch1[28] = 97 
+	 valeur de ch1[29] = 97 
+	 valeur de ch1[30] = 97 
+	 valeur de ch1[31] = 97 
+	 valeur de ch1[32] = 97 
+	 valeur de ch1[33] = 97 
+	 valeur de ch1[34] = 97 
+	 valeur de ch1[35] = 97 
+	 valeur de ch1[36] = 97 
+	 valeur de ch1[37] = 97 
+	 valeur de ch1[38] = 97 
+	 valeur de ch1[39] = 97 
+	 valeur de ch1[40] = 97 
+	 valeur de ch1[41] = 97 
+	 valeur de ch1[42] = 97 
+	 valeur de ch1[43] = 97 
+	 valeur de ch1[44] = 97 
+	 valeur de ch1[45] = 97 
+	 valeur de ch1[46] = 97 
+	 valeur de ch1[47] = 97 
+	 valeur de ch1[48] = 97 
+	 valeur de ch1[49] = 97 
+	 valeur de ch1[50] = 97 
+	 valeur de ch1[51] = 97 
+	 valeur de ch1[52] = 97 
+	 valeur de ch1[53] = 97 
+	 valeur de ch1[54] = 97 
+	 valeur de ch1[55] = 97 
+	 valeur de ch1[56] = 97 
+	 valeur de ch1[57] = 97 
+	 valeur de ch1[58] = 97 
+	 valeur de ch1[59] = 97 
+	 valeur de ch1[60] = 97 
+	 valeur de ch1[61] = 97 
+	 valeur de ch1[62] = 97 
+	 valeur de ch1[63] = 97 
+	 valeur de ch1[64] = 97 
+	 valeur de ch1[65] = 97 
+	 valeur de ch1[66] = 97 
+	 valeur de ch1[67] = 97 
+	 valeur de ch1[68] = 97 
+	 valeur de ch1[69] = 97 
+	 valeur de ch1[70] = 97 
+	 valeur de ch1[71] = 97 
+	 valeur de ch1[72] = 97 
+	 valeur de ch1[73] = 97 
+	 valeur de ch1[74] = 97 
+	 valeur de ch1[75] = 97 
+	 valeur de ch1[76] = 97 
+	 valeur de ch1[77] = 97 
+	 valeur de ch1[78] = 97 
+	 valeur de ch1[79] = 97 
+	 valeur de ch1[80] = 97 
+	 valeur de ch1[81] = 97 
+	 valeur de ch1[82] = 97 
+	 valeur de ch1[83] = 97 
+	 valeur de ch1[84] = 97 
+	 valeur de ch1[85] = 97 
+	 valeur de ch1[86] = 97 
+	 valeur de ch1[87] = 97 
+	 valeur de ch1[88] = 97 
+	 valeur de ch1[89] = 97 
+	 valeur de ch1[90] = 97 
+	 valeur de ch1[91] = 97 
+	 valeur de ch1[92] = 97 
+	 valeur de ch1[93] = 97 
+	 valeur de ch1[94] = 97 
+	 valeur de ch1[95] = 97 
+	 valeur de ch1[96] = 97 
+	 valeur de ch1[97] = 97 
+	 valeur de ch1[98] = 97 
+	 valeur de ch1[99] = 97 
+	 valeur de ch1[100] = 97 
+	 valeur de ch1[101] = 97 
+	 valeur de ch1[102] = 97 
+	 valeur de ch1[103] = 97 
+	 valeur de ch1[104] = 97 
+	 valeur de ch1[105] = 97 
+	 valeur de ch1[106] = 97 
+	 valeur de ch1[107] = 97 
+	 valeur de ch1[108] = 97 
+	 valeur de ch1[109] = 97 
+	 valeur de ch1[110] = 97 
+	 valeur de ch1[111] = 97 
+	 valeur de ch1[112] = 97 
+	 valeur de ch1[113] = 97 
+	 valeur de ch1[114] = 97 
+	 valeur de ch1[115] = 97 
+	 valeur de ch1[116] = 97 
+	 valeur de ch1[117] = 97 
+	 valeur de ch1[118] = 97 
+	 valeur de ch1[119] = 97 
+	 valeur de ch1[120] = 97 
+	 valeur de ch1[121] = 97 
+	 valeur de ch1[122] = 97 
+	 valeur de ch1[123] = 97 
+	 valeur de ch1[124] = 97 
+	 valeur de ch1[125] = 97 
+	 valeur de ch1[126] = 97 
+	 valeur de ch1[127] = 97 
+	 valeur de ch1[128] = 97 
+	 valeur de ch1[129] = 97 
+	 valeur de ch1[130] = 97 
+	 valeur de ch1[131] = 97 
+	 valeur de ch1[132] = 97 
+	 valeur de ch1[133] = 97 
+	 valeur de ch1[134] = 97 
+	 valeur de ch1[135] = 97 
+	 valeur de ch1[136] = 97 
+	 valeur de ch1[137] = 97 
+	 valeur de ch1[138] = 97 
+	 valeur de ch1[139] = 97 
+	 valeur de ch1[140] = 97 
+	 valeur de ch1[141] = 97 
+	 valeur de ch1[142] = 97 
+	 valeur de ch1[143] = 97 
+	 valeur de ch1[144] = 0 
+	 valeur de ch2[0] = 97 
+	 valeur de ch2[1] = 97 
+	 valeur de ch2[2] = 97 
+	 valeur de ch2[3] = 97 
+	 valeur de ch2[4] = 97 
+	 valeur de ch2[5] = 97 
+	 valeur de ch2[6] = 97 
+	 valeur de ch2[7] = 97 
+	 valeur de ch2[8] = 97 
+	 valeur de ch2[9] = 97 
+	 valeur de ch2[10] = 97 
+	 valeur de ch2[11] = 97 
+	 valeur de ch2[12] = 97 
+	 valeur de ch2[13] = 97 
+	 valeur de ch2[14] = 97 
+	 valeur de ch2[15] = 97 
+	 valeur de ch2[16] = 97 
+	 valeur de ch2[17] = 97 
+	 valeur de ch2[18] = 97 
+	 valeur de ch2[19] = 97 
+	 valeur de ch2[20] = 97 
+	 valeur de ch2[21] = 97 
+	 valeur de ch2[22] = 97 
+	 valeur de ch2[23] = 97 
+	 valeur de ch2[24] = 97 
+	 valeur de ch2[25] = 97 
+	 valeur de ch2[26] = 97 
+	 valeur de ch2[27] = 97 
+	 valeur de ch2[28] = 97 
+	 valeur de ch2[29] = 97 
+	 valeur de ch2[30] = 97 
+	 valeur de ch2[31] = 97 
+	 valeur de ch2[32] = 97 
+	 valeur de ch2[33] = 97 
+	 valeur de ch2[34] = 97 
+	 valeur de ch2[35] = 97 
+	 valeur de ch2[36] = 97 
+	 valeur de ch2[37] = 97 
+	 valeur de ch2[38] = 97 
+	 valeur de ch2[39] = 97 
+	 valeur de ch2[40] = 97 
+	 valeur de ch2[41] = 97 
+	 valeur de ch2[42] = 97 
+	 valeur de ch2[43] = 97 
+	 valeur de ch2[44] = 97 
+	 valeur de ch2[45] = 97 
+	 valeur de ch2[46] = 97 
+	 valeur de ch2[47] = 97 
+	 valeur de ch2[48] = 97 
+	 valeur de ch2[49] = 97 
+	 valeur de ch2[50] = 97 
+	 valeur de ch2[51] = 97 
+	 valeur de ch2[52] = 97 
+	 valeur de ch2[53] = 97 
+	 valeur de ch2[54] = 97 
+	 valeur de ch2[55] = 97 
+	 valeur de ch2[56] = 97 
+	 valeur de ch2[57] = 97 
+	 valeur de ch2[58] = 97 
+	 valeur de ch2[59] = 97 
+	 valeur de ch2[60] = 97 
+	 valeur de ch2[61] = 97 
+	 valeur de ch2[62] = 97 
+	 valeur de ch2[63] = 97 
+	 valeur de ch2[64] = 97 
+	 valeur de ch2[65] = 97 
+	 valeur de ch2[66] = 97 
+	 valeur de ch2[67] = 97 
+	 valeur de ch2[68] = 97 
+	 valeur de ch2[69] = 97 
+	 valeur de ch2[70] = 97 
+	 valeur de ch2[71] = 97 
+	 valeur de ch2[72] = 97 
+	 valeur de ch2[73] = 97 
+	 valeur de ch2[74] = 97 
+	 valeur de ch2[75] = 97 
+	 valeur de ch2[76] = 97 
+	 valeur de ch2[77] = 97 
+	 valeur de ch2[78] = 97 
+	 valeur de ch2[79] = 97 
+	 valeur de ch2[80] = 97 
+	 valeur de ch2[81] = 97 
+	 valeur de ch2[82] = 97 
+	 valeur de ch2[83] = 97 
+	 valeur de ch2[84] = 97 
+	 valeur de ch2[85] = 97 
+	 valeur de ch2[86] = 97 
+	 valeur de ch2[87] = 97 
+	 valeur de ch2[88] = 97 
+	 valeur de ch2[89] = 97 
+	 valeur de ch2[90] = 97 
+	 valeur de ch2[91] = 97 
+	 valeur de ch2[92] = 97 
+	 valeur de ch2[93] = 97 
+	 valeur de ch2[94] = 97 
+	 valeur de ch2[95] = 97 
+	 valeur de ch2[96] = 97 
+	 valeur de ch2[97] = 97 
+	 valeur de ch2[98] = 97 
+	 valeur de ch2[99] = 97 
+	 valeur de ch2[100] = 97 
+	 valeur de ch2[101] = 97 
+	 valeur de ch2[102] = 97 
+	 valeur de ch2[103] = 97 
+	 valeur de ch2[104] = 97 
+	 valeur de ch2[105] = 97 
+	 valeur de ch2[106] = 97 
+	 valeur de ch2[107] = 97 
+	 valeur de ch2[108] = 97 
+	 valeur de ch2[109] = 97 
+	 valeur de ch2[110] = 97 
+	 valeur de ch2[111] = 97 
+	 valeur de ch2[112] = 97 
+	 valeur de ch2[113] = 97 
+	 valeur de ch2[114] = 97 
+	 valeur de ch2[115] = 97 
+	 valeur de ch2[116] = 97 
+	 valeur de ch2[117] = 97 
+	 valeur de ch2[118] = 97 
+	 valeur de ch2[119] = 97 
+	 valeur de ch2[120] = 97 
+	 valeur de ch2[121] = 97 
+	 valeur de ch2[122] = 97 
+	 valeur de ch2[123] = 97 
+	 valeur de ch2[124] = 97 
+	 valeur de ch2[125] = 97 
+	 valeur de ch2[126] = 97 
+	 valeur de ch2[127] = 97 
+	 valeur de ch2[128] = 97 
+	 valeur de ch2[129] = 97 
+	 valeur de ch2[130] = 97 
+	 valeur de ch2[131] = 97 
+	 valeur de ch2[132] = 97 
+	 valeur de ch2[133] = 97 
+	 valeur de ch2[134] = 97 
+	 valeur de ch2[135] = 97 
+	 valeur de ch2[136] = 97 
+	 valeur de ch2[137] = 97 
+	 valeur de ch2[138] = 97 
+	 valeur de ch2[139] = 97 
+	 valeur de ch2[140] = 97 
+	 valeur de ch2[141] = 97 
+	 valeur de ch2[142] = 97 
+	 valeur de ch2[143] = 97 
+	 valeur de ch2[144] = 0 
+Taille copie : 144 
+Sortie : aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa 
+Comparaison  : FALSE 
+Comparaison2  : FALSE 
+
+
