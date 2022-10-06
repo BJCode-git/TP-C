@@ -1,0 +1,21 @@
+
+####
+#### Compilation
+####
+
+####
+#### Test entrée/sortie : test-0
+####
+
+#### Execution
+#### valgrind -q --leak-check=full --error-exitcode=43 ./uncrypt
+bkhjked adh gzgn. mdlzgphce lkjgal à 10e
+
+==> exitcode: 0
+
+#### Comparaison
+#### diff
+1c1
+< bkhjked adh gzgn. mdlzgphce lkjgal à 10e
+---
+> bonjour les amis. attaquons demain à 10h

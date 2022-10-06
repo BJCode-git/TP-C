@@ -1,0 +1,15 @@
+cracking key ... 
+	 cypher[0] = "o" | handshake[0] = "b"
+	 cypher[1] = "c" | handshake[1] = "o"
+	 cypher[2] = "d" | handshake[2] = "n"
+	 cypher[3] = "m" | handshake[3] = "j"
+	 cypher[4] = "c" | handshake[4] = "o"
+	 cypher[5] = "i" | handshake[5] = "u"
+	 cypher[6] = "h" | handshake[6] = "r"
+	 cypher[7] = " " | handshake[6] = "r"
+	 cypher[8] = "j" | handshake[7] = "l"
+key cracked 
+key  = nmkdmmkc 
+cypher : 
+ ocdmcih jrg qpwg. qrgogxcbi braqlb à 10v
+ 
