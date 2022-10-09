@@ -1,0 +1,13 @@
+Creating student ...
+	 Student mem allocated ...
+	 Name mem allocated ...
+		 Name = Ron Rivest, Adi Shamir et Leonard Adleman
+ 
+		 birthYear = 1978 
+		 id = 1 
+Student created !
+id:        1
+name:      Ron Rivest, Adi Shamir et Leonard Adleman
+
+birthYear: 1978
+

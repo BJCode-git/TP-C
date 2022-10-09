@@ -1,0 +1,73 @@
+#include <stdlib.h>
+#include <stdio.h>
+#include <string.h>
+#include <math.h>
+
+
+typedef unsigned long ul;
+
+unsigned char str_to_num(char *s, ul *r){
+    int n =strlen(s);
+    ul pow=1;
+
+    for(int i =n-1;i>-1;i--){
+        //printf("\t s[%i] = %c , size = %i\n",i,s[i],n);
+        if('0'<=s[i] && s[i]<='9'){
+            (*r)+= (s[i] - '0')*pow;
+            pow*=10;
+        }
+        else
+            return 42;
+        
+    }
+
+    return 0;
+}
+
+int main(int argc, char **argv){
+
+    if(argc!=4 && argc!=3)
+        return 42;
+
+    ul N=0,H=0;
+    
+
+    if(str_to_num(argv[1],&N) || str_to_num(argv[2],&H)){
+        //printf("Erreur N = %lu ,H = %lu \n", N,H);
+        return 42;
+    }
+
+    if(argc==3){
+        //printf("Ok N = %lu ,H = %lu \n", N,H);
+        ul prix=0;
+        prix+=21534*N;
+        prix+=N/72 * H*9047;
+        printf("%lu",prix);
+    }
+
+    else{
+        ul H2 =0;
+        double prix = 0;
+        double a = 0;
+
+        if(str_to_num(argv[3],&H2))
+            return 42;
+
+        H = H < H2 ? H2 -H : H -H2;
+        a = H /N;
+
+        double d = sqrt(H*H+N*N);
+        printf("N %lu ,H %lu, D %lf ,a %lf ",N,H,d,a);
+        //a corriger : partir du point le plus haut 
+        prix = 21534*sqrt(H*H+N*N);
+        for(ul i = 72;i<N;i++){
+            prix+= 9047*i*a;
+        }
+
+        prix = round(prix);
+        printf("%lu",(ul) prix);
+
+    }
+
+    return 0;
+}
