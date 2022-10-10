@@ -2,39 +2,29 @@
 ####
 #### Compilation
 ####
-
-####
-#### Test erreur 1
-####
-
-####
-#### Test erreur 2
-####
-
-####
-#### Test arguments/sortie : test-0
-####
-
-####
-#### Test arguments/sortie : test-1
-####
-
-####
-#### Test arguments/sortie : test-2
-####
-
-####
-#### Test arguments/sortie : test-3
-####
-
-####
-#### Test arguments/sortie : test-4
-####
-
-####
-#### Test arguments/sortie : test-5
-####
-1c1
-< 219605
----
-> N 10 ,H 2, D 10.198039 ,a 0.000000 219605
+pont.c: In function ‘main’:
+pont.c:73:49: error: unknown conversion type character ‘ ’ in format [-Werror=format=]
+   73 |                     fprintf(f,"Poteau place a %l m, cout ; %i\n\n",i, (int) 9047*i*a);
+      |                                                 ^
+pont.c:73:61: error: format ‘%i’ expects argument of type ‘int’, but argument 3 has type ‘ul’ {aka ‘long int’} [-Werror=format=]
+   73 |                     fprintf(f,"Poteau place a %l m, cout ; %i\n\n",i, (int) 9047*i*a);
+      |                                                            ~^      ~
+      |                                                             |      |
+      |                                                             int    ul {aka long int}
+      |                                                            %li
+pont.c:73:31: error: too many arguments for format [-Werror=format-extra-args]
+   73 |                     fprintf(f,"Poteau place a %l m, cout ; %i\n\n",i, (int) 9047*i*a);
+      |                               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+pont.c:81:49: error: unknown conversion type character ‘ ’ in format [-Werror=format=]
+   81 |                     fprintf(f,"Poteau place a %l m, cout ; %i\n\n",i,(int) 9047*i*a);
+      |                                                 ^
+pont.c:81:61: error: format ‘%i’ expects argument of type ‘int’, but argument 3 has type ‘ul’ {aka ‘long int’} [-Werror=format=]
+   81 |                     fprintf(f,"Poteau place a %l m, cout ; %i\n\n",i,(int) 9047*i*a);
+      |                                                            ~^      ~
+      |                                                             |      |
+      |                                                             int    ul {aka long int}
+      |                                                            %li
+pont.c:81:31: error: too many arguments for format [-Werror=format-extra-args]
+   81 |                     fprintf(f,"Poteau place a %l m, cout ; %i\n\n",i,(int) 9047*i*a);
+      |                               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors

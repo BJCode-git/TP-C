@@ -4,7 +4,7 @@
 #include <math.h>
 
 
-typedef unsigned long ul;
+typedef  long ul;
 
 unsigned char str_to_num(char *s, ul *r){
     int n =strlen(s);
@@ -42,30 +42,50 @@ int main(int argc, char **argv){
         ul prix=0;
         prix+=21534*N;
         prix+=N/72 * H*9047;
-        printf("%lu",prix);
+        printf("%ld",prix);
     }
 
     else{
         ul H2 =0;
-        double prix = 0;
-        double a = 0;
+        float prix = 0;
+        float a = 0;
 
         if(str_to_num(argv[3],&H2))
             return 42;
 
+        unsigned char g_plus_ht = 0;
+        if(H > H2)
+            g_plus_ht=1;
+
         H = H < H2 ? H2 -H : H -H2;
         a = H /N;
 
-        double d = sqrt(H*H+N*N);
-        printf("N %lu ,H %lu, D %lf ,a %lf ",N,H,d,a);
+        //double d = sqrt(H*H+N*N);
+        //printf("N %lu ,H %lu, D %lf ,a %lf ",N,H,d,a);
         //a corriger : partir du point le plus haut 
         prix = 21534*sqrt(H*H+N*N);
-        for(ul i = 72;i<N;i++){
-            prix+= 9047*i*a;
+
+        if(N >= 72){
+            if(g_plus_ht){
+                for(ul i = 0;i<=N;i+=72){
+                    prix+= 9047*i*a;
+                    FILE *f=fopen("log.txt","a");
+                    fprintf(f,"Poteau place a %l m, cout ; %i\n\n",i, (int) 9047*i*a);
+                    fclose(f);
+                }
+            }
+            else{
+                for(ul i = N-72;i>=0;i-=72){
+                    prix+= 9047*i*a;
+                    FILE *f=fopen("log.txt","a");
+                    fprintf(f,"Poteau place a %l m, cout ; %i\n\n",i,(int) 9047*i*a);
+                    fclose(f);
+                }
+            }
         }
 
         prix = round(prix);
-        printf("%lu",(ul) prix);
+        printf("%ld",(ul) prix);
 
     }
 
