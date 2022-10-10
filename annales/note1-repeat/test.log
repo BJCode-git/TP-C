@@ -1,0 +1,30 @@
+
+####
+#### Compilation
+####
+
+####
+#### Execution
+####
+
+####
+#### Partie 1 - test 0
+####
+
+#### Execution
+#### valgrind -q --leak-check=full --error-exitcode=43 ./repeat
+HHHeeellllllooo
+
+
+
+==> exitcode: 0
+
+#### Comparaison
+#### diff end
+/tmp/tps-c.out.12873
+LINEC: 1 -
+
+1c1
+< 
+---
+> HHHeeellllllooo
