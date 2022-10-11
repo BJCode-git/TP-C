@@ -20,6 +20,7 @@ void test_example_2(void)
   __remaining_alloc = -1;
 
   student_t s;
+  printf("Test example2 \n");
   strAlloc(&s, 10000);
   tps_assert(s.first_name != NULL);
   tps_assert(s.last_name != NULL);
@@ -32,6 +33,7 @@ void test_access(void)
   __remaining_alloc = -1;
 
   student_t s;
+  printf("\t Test access \n");
   strAlloc(&s, 100000);
   tps_assert(s.first_name != NULL);
   tps_assert(s.last_name != NULL);
@@ -45,6 +47,7 @@ void test_value(void)
     __remaining_alloc = -1;
 
   student_t s;
+  printf("\t Test value \n");
   strAlloc(&s, 1000);
   tps_assert(s.first_name != NULL);
   tps_assert(s.last_name != NULL);
@@ -62,6 +65,7 @@ void test_alloc_1(void)
     __remaining_alloc = 0;
 
     student_t s;
+    printf("\t Test alloc_1 \n");
     strAlloc(&s, 10);
     tps_assert(s.first_name == NULL);
     tps_assert(s.last_name == NULL);
@@ -71,6 +75,7 @@ void test_alloc_2(void)
     __remaining_alloc = 1;
 
     student_t s;
+    printf("\t Test alloc_2 \n");
     strAlloc(&s, 10);
     tps_assert(s.first_name == NULL);
     tps_assert(s.last_name == NULL);

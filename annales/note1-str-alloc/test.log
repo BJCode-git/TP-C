@@ -1,0 +1,32 @@
+
+####
+#### Compilation
+####
+
+####
+#### Execution
+####
+
+####
+#### Test 0
+####
+
+####
+#### Test 1
+####
+
+####
+#### Test 2
+####
+
+####
+#### Test 3
+####
+==15796== Conditional jump or move depends on uninitialised value(s)
+==15796==    at 0x1095FF: test_value (in /home/julien/Cours/C/MesExercicesC/annales/note1-str-alloc/tests)
+==15796==    by 0x10982D: main (in /home/julien/Cours/C/MesExercicesC/annales/note1-str-alloc/tests)
+==15796== 
+==15796== Conditional jump or move depends on uninitialised value(s)
+==15796==    at 0x10962B: test_value (in /home/julien/Cours/C/MesExercicesC/annales/note1-str-alloc/tests)
+==15796==    by 0x10982D: main (in /home/julien/Cours/C/MesExercicesC/annales/note1-str-alloc/tests)
+==15796== 
