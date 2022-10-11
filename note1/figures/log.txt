@@ -1,0 +1,2 @@
+Nb partcipants = 2000 
+Contenu de jurys : 269 212 250 252 257 241 242 238 222 265 
