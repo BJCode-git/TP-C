@@ -123,18 +123,22 @@ void ll_pop_last(ll_list *l){
         return ;
     else if( l->first == NULL)
         return;
+    else if(l->first->next == NULL){
+        free(l->first);
+        l->first = NULL;
+    }
 
     else{
         ll_node *n= l->first;
-        ll_node **add= &l->first;
+        ll_node *previous= &l->first;
         while (n->next!=NULL)
         {
-            add = &n;
+            previous = n;
             n=n->next;
             
         }
         free(n);
-        *add =NULL;
+        previous->next =NULL;
     }
 }
 
