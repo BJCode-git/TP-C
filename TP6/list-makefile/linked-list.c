@@ -57,7 +57,7 @@ void free_node(ll_node *n){
     }
     free(n);
 }
-/*
+
 void ll_free(ll_list *list) {
     if(list==NULL)
         return;
@@ -65,21 +65,6 @@ void ll_free(ll_list *list) {
     free_node(list->first);
     free(list);
     
-}*/
-
-void ll_free(ll_list *list) {
-    if(list == NULL) {
-        return;
-    }
-    ll_node *it = list->first;
-    ll_node *it2 = list->first;
-
-    while(it->next != NULL && it2 != NULL){
-        it2=it->next;
-        free(it);
-        it=it2;
-    }
-    free(list);
 }
 
 
