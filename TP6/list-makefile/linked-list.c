@@ -52,16 +52,19 @@ int ll_get(const ll_list *list, unsigned int value_idx) {
 }
 
 void free_node(ll_node *n){
-    if(n!=NULL){
+    if(n!=NULL && n->next!=NULL){
         free_node(n->next);
     }
     free(n);
 }
 
 void ll_free(ll_list *list) {
-    if(list!=NULL)
-        free_node(list->first);
-    return;
+    if(list==NULL)
+        return;
+    
+    free_node(list->first);
+    free(list);
+    
 }
 
 
@@ -130,7 +133,7 @@ void ll_pop_last(ll_list *l){
 
     else{
         ll_node *n= l->first;
-        ll_node *previous= &l->first;
+        ll_node *previous= l->first;
         while (n->next!=NULL)
         {
             previous = n;

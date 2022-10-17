@@ -4,12 +4,28 @@
 ####
 gcc -c -Wall tests.c -o tests.o
 gcc -c -Wall linked-list.c -o linked-list.o
-linked-list.c: In function ‘ll_pop_last’:
-linked-list.c:133:28: warning: initialization of ‘ll_node *’ from incompatible pointer type ‘struct ll_node **’ [-Wincompatible-pointer-types]
-  133 |         ll_node *previous= &l->first;
-      |                            ^
 gcc -o tests tests.o linked-list.o
 
 ####
 #### Execution avec Valgrind
 ####
+test_create
+Done
+test_append
+Done
+test_append2
+Done
+test_malloc_error
+Done
+test_size
+Done
+test_prepend
+Done
+test_first_last
+Done
+test_pop_first
+Done
+test_pop_last
+Done
+test_size_big
+Done
