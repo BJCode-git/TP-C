@@ -9,7 +9,7 @@ cracking key ...
 	 cypher[7] = " " | handshake[6] = "r"
 	 cypher[8] = "j" | handshake[7] = "l"
 key cracked 
-key  = nmkdmmkc 
+key  = 13 14 16 3 14 14 16 24 0 
 cypher : 
  ocdmcih jrg qpwg. qrgogxcbi braqlb à 10v
  

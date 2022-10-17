@@ -1,0 +1,102 @@
+
+####
+#### Compilation
+####
+gcc -c -Wall tests.c -o tests.o
+gcc -c -Wall linked-list.c -o linked-list.o
+gcc -o tests tests.o linked-list.o
+
+####
+#### Execution avec Valgrind
+####
+==12849== Invalid read of size 4
+==12849==    at 0x10A0B2: ll_last (in /home/julien/Cours/C/MesExercicesC/TP6/list-makefile/tests)
+==12849==    by 0x109998: test_pop_last (in /home/julien/Cours/C/MesExercicesC/TP6/list-makefile/tests)
+==12849==    by 0x109D4C: main (in /home/julien/Cours/C/MesExercicesC/TP6/list-makefile/tests)
+==12849==  Address 0x4aa0920 is 0 bytes inside a block of size 16 free'd
+==12849==    at 0x484B27F: free (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==12849==    by 0x10A142: ll_pop_last (in /home/julien/Cours/C/MesExercicesC/TP6/list-makefile/tests)
+==12849==    by 0x10993F: test_pop_last (in /home/julien/Cours/C/MesExercicesC/TP6/list-makefile/tests)
+==12849==    by 0x109D4C: main (in /home/julien/Cours/C/MesExercicesC/TP6/list-makefile/tests)
+==12849==  Block was alloc'd at
+==12849==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==12849==    by 0x109E31: ll_append (in /home/julien/Cours/C/MesExercicesC/TP6/list-makefile/tests)
+==12849==    by 0x109893: test_pop_last (in /home/julien/Cours/C/MesExercicesC/TP6/list-makefile/tests)
+==12849==    by 0x109D4C: main (in /home/julien/Cours/C/MesExercicesC/TP6/list-makefile/tests)
+==12849== 
+==12849== Invalid read of size 8
+==12849==    at 0x10A0BB: ll_last (in /home/julien/Cours/C/MesExercicesC/TP6/list-makefile/tests)
+==12849==    by 0x109998: test_pop_last (in /home/julien/Cours/C/MesExercicesC/TP6/list-makefile/tests)
+==12849==    by 0x109D4C: main (in /home/julien/Cours/C/MesExercicesC/TP6/list-makefile/tests)
+==12849==  Address 0x4aa0928 is 8 bytes inside a block of size 16 free'd
+==12849==    at 0x484B27F: free (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==12849==    by 0x10A142: ll_pop_last (in /home/julien/Cours/C/MesExercicesC/TP6/list-makefile/tests)
+==12849==    by 0x10993F: test_pop_last (in /home/julien/Cours/C/MesExercicesC/TP6/list-makefile/tests)
+==12849==    by 0x109D4C: main (in /home/julien/Cours/C/MesExercicesC/TP6/list-makefile/tests)
+==12849==  Block was alloc'd at
+==12849==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==12849==    by 0x109E31: ll_append (in /home/julien/Cours/C/MesExercicesC/TP6/list-makefile/tests)
+==12849==    by 0x109893: test_pop_last (in /home/julien/Cours/C/MesExercicesC/TP6/list-makefile/tests)
+==12849==    by 0x109D4C: main (in /home/julien/Cours/C/MesExercicesC/TP6/list-makefile/tests)
+==12849== 
+test_create
+Done
+test_append
+Done
+test_append2
+Done
+test_malloc_error
+Done
+test_size
+Done
+test_prepend
+Done
+test_first_last
+Done
+test_pop_first
+Done
+test_pop_last
+Error 
+assertion failed: ll_last(list) == 18 [ FAILED ]
+==12849== 8 bytes in 1 blocks are definitely lost in loss record 2 of 9
+==12849==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==12849==    by 0x109DD1: ll_create (in /home/julien/Cours/C/MesExercicesC/TP6/list-makefile/tests)
+==12849==    by 0x109219: test_create (in /home/julien/Cours/C/MesExercicesC/TP6/list-makefile/tests)
+==12849==    by 0x109BC4: main (in /home/julien/Cours/C/MesExercicesC/TP6/list-makefile/tests)
+==12849== 
+==12849== 8 bytes in 1 blocks are definitely lost in loss record 3 of 9
+==12849==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==12849==    by 0x109DD1: ll_create (in /home/julien/Cours/C/MesExercicesC/TP6/list-makefile/tests)
+==12849==    by 0x10927A: test_append (in /home/julien/Cours/C/MesExercicesC/TP6/list-makefile/tests)
+==12849==    by 0x109BF5: main (in /home/julien/Cours/C/MesExercicesC/TP6/list-makefile/tests)
+==12849== 
+==12849== 8 bytes in 1 blocks are definitely lost in loss record 4 of 9
+==12849==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==12849==    by 0x109DD1: ll_create (in /home/julien/Cours/C/MesExercicesC/TP6/list-makefile/tests)
+==12849==    by 0x109397: test_append2 (in /home/julien/Cours/C/MesExercicesC/TP6/list-makefile/tests)
+==12849==    by 0x109C26: main (in /home/julien/Cours/C/MesExercicesC/TP6/list-makefile/tests)
+==12849== 
+==12849== 8 bytes in 1 blocks are definitely lost in loss record 5 of 9
+==12849==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==12849==    by 0x109DD1: ll_create (in /home/julien/Cours/C/MesExercicesC/TP6/list-makefile/tests)
+==12849==    by 0x1094DE: test_size (in /home/julien/Cours/C/MesExercicesC/TP6/list-makefile/tests)
+==12849==    by 0x109C88: main (in /home/julien/Cours/C/MesExercicesC/TP6/list-makefile/tests)
+==12849== 
+==12849== 8 bytes in 1 blocks are definitely lost in loss record 6 of 9
+==12849==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==12849==    by 0x109DD1: ll_create (in /home/julien/Cours/C/MesExercicesC/TP6/list-makefile/tests)
+==12849==    by 0x109619: test_prepend (in /home/julien/Cours/C/MesExercicesC/TP6/list-makefile/tests)
+==12849==    by 0x109CB9: main (in /home/julien/Cours/C/MesExercicesC/TP6/list-makefile/tests)
+==12849== 
+==12849== 8 bytes in 1 blocks are definitely lost in loss record 7 of 9
+==12849==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==12849==    by 0x109DD1: ll_create (in /home/julien/Cours/C/MesExercicesC/TP6/list-makefile/tests)
+==12849==    by 0x10979F: test_first_last (in /home/julien/Cours/C/MesExercicesC/TP6/list-makefile/tests)
+==12849==    by 0x109CEA: main (in /home/julien/Cours/C/MesExercicesC/TP6/list-makefile/tests)
+==12849== 
+==12849== 8 bytes in 1 blocks are definitely lost in loss record 8 of 9
+==12849==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==12849==    by 0x109DD1: ll_create (in /home/julien/Cours/C/MesExercicesC/TP6/list-makefile/tests)
+==12849==    by 0x109A3C: test_pop_first (in /home/julien/Cours/C/MesExercicesC/TP6/list-makefile/tests)
+==12849==    by 0x109D1B: main (in /home/julien/Cours/C/MesExercicesC/TP6/list-makefile/tests)
+==12849== 
