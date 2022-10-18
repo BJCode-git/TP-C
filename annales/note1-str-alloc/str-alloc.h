@@ -13,13 +13,16 @@ typedef struct
 void strAlloc(student_t *s, unsigned long long n){
     if(s==NULL)
         return;
-    s->first_name =(char * ) malloc((n+1)*sizeof(char));
+    s->first_name =(char * ) calloc(n,sizeof(char));
+    s->last_name = NULL;
     if(s->first_name==NULL)
         return;
     
-    s->last_name =(char * ) malloc((n+1)*sizeof(char));
-    if(s->last_name==NULL)
+    s->last_name =(char * ) calloc(n,sizeof(char));
+    if(s->last_name==NULL){
         free(s->first_name);
+        s->first_name = NULL;
+    }
 }
 
 #endif

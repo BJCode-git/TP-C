@@ -1,0 +1,21 @@
+
+####
+#### Compilation
+####
+
+####
+#### Test entrée/sortie : test-0
+####
+
+#### Execution
+#### valgrind -q --leak-check=full --error-exitcode=43 ./pyramide
+25
+==> exitcode: 0
+
+#### Comparaison
+#### diff
+1c1
+< 25
+\ Pas de fin de ligne à la fin du fichier
+---
+> 23
