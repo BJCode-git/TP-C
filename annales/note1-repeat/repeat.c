@@ -26,13 +26,18 @@ int main(void){
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#define MAXC 50000
 
 void inverse(char *s,int n){
     char temp=0;
-    for(int i=0;i<n/2;i++){
-        temp=s[n-i];
-        s[n-i]=s[i];
-        s[i]=temp;
+    int moitie = n%2 ==0 ?  n/2 : (n+1)/2;
+    for(int i=0;i<=moitie;i++){
+        printf("swap %c et %c \n",s[i],s[n-i]);
+        if(s[n-i]!='\0' && s[n-i]!='\n'){
+            temp=s[n-i];
+            s[n-i]=s[i];
+            s[i]=temp;
+        }
     }
 }
 
@@ -45,19 +50,27 @@ int main(int argc, char **argv){
 
     if(argc!=3){
 
-        char s[50001];
-        fgets(s,50000,stdin);
+        char s[MAXC];
+        fgets(s,MAXC,stdin);
+        //scanf("%s",s);
         scanf("%i",&n);
+        //printf("Scanf : %s, len : %i",s,(int) strlen(s));
 
-        flag_neg = n> 0 ? 0 : 1;
-        n = n >0 ? n : -n; 
+        flag_neg = n>= 0 ? 0 : 1;
+        n = n >=0 ? n : -n; 
 
         int l = strlen(s);
         p = (char *) calloc(n*l+1,sizeof(char));
+        
+        //if(p==NULL)
+        //    printf("p est NULL\n");
+        
+        
         int j=0;
         for(int i=0;i<l;i++){
             for(int c=0;c<n;c++){
-                p[j]=s[i];
+                if(s[i]!='\n')
+                    p[j]=s[i];
                 j++;
             }
         }
@@ -65,11 +78,14 @@ int main(int argc, char **argv){
         p[n*l]='\0';
 
         if(flag_neg){
-            inverse(p,n*l);
+            //printf("inverse");
+            inverse(p,n*l-2);
         }
+        //printf("%s\n",p);
 
     }
     else{
+
         n=atoi(argv[2]);
         flag_neg = n> 0 ? 0 : 1;
         n = n >0 ? n : -n; 
@@ -88,13 +104,12 @@ int main(int argc, char **argv){
         p[n*l]='\0';
 
         if(flag_neg){
-            inverse(p,n*l);
+            inverse(p,n*l-1);
         }
 
     }
 
-
-    printf("%s",p);
+    printf("%s\n",p);
     free(p);
     return 0;
 }
