@@ -9,13 +9,26 @@
 
 #### Execution
 #### valgrind -q --leak-check=full --error-exitcode=43 ./pyramide
-25
+23
+
+==> exitcode: 0
+
+#### Comparaison
+#### diff
+
+####
+#### Test entrée/sortie : test-1
+####
+
+#### Execution
+#### valgrind -q --leak-check=full --error-exitcode=43 ./pyramide
+33614946020
+
 ==> exitcode: 0
 
 #### Comparaison
 #### diff
 1c1
-< 25
-\ Pas de fin de ligne à la fin du fichier
+< 33614946020
 ---
-> 23
+> 31446839753
