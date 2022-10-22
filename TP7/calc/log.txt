@@ -1,0 +1,6 @@
+2 ^ 20
+
+a lu : 2.000000
+Operateur : ^ 
+b lu : 20.000000
+return PARSE_OK

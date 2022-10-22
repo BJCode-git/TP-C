@@ -29,6 +29,17 @@ void printm(ul **t, size_t n){
 
 int aux1(void);
 
+ul chemin(matrice,ifin,jdeb,jfin){
+    if(jdeb==jfin)
+        return matrice[0][0];
+    
+    ul cg = chemin(matrice,ifin-1,jdeb,jfin-1);
+    ul cd = chemin(matrice,ifin-1,jdeb,jfin-1);
+    
+}
+
+
+
 int main(void){
 
     aux1();
