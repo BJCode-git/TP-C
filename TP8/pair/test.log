@@ -1,0 +1,12 @@
+
+####
+#### Compilation
+####
+gcc -c tests.c -g
+gcc -c pair.c -g
+gcc pair.o tests.o -o tests -g 
+
+####
+#### Execution
+####
+Segmentation fault (core dumped)
