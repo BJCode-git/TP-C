@@ -20,14 +20,18 @@ float Q_rsqrt( float number )
 
 void norm_vect(vector_2D *v){
     double norme = sqrt(v->x*v->x + v->y*v->y);
-    v->x*=norme;
-    v->y*=norme;
+	if (norme==0)
+		return;
+    v->x/=norme;
+    v->y/=norme;
 }
 
 void norm_vect_xy(double *x,double *y){
     double norme = sqrt((*x)*(*x) + (*y)*(*y));
-    *x*=norme;
-    *y*=norme;
+	if (norme==0)
+		return;
+    *x/=norme;
+    *y/=norme;
 }
 
 
