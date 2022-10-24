@@ -4,14 +4,15 @@
 ####
 rm -f *.o tests
 gcc -c tests.c -g
-tests.c: In function ‘test_error_malloc’:
-tests.c:154:3: warning: implicit declaration of function ‘print’; did you mean ‘printf’? [-Wimplicit-function-declaration]
-  154 |   print("%p",l);
-      |   ^~~~~
-      |   printf
 gcc -c array-list.c -g
 gcc array-list.o tests.o -o tests -g 
-/usr/bin/ld : tests.o : dans la fonction « test_error_malloc » :
-/home/julien/Cours/C/MesExercicesC/TP8/array-list/tests.c:154 : référence indéfinie vers « print »
-collect2: error: ld returned 1 exit status
-make: *** [Makefile:6 : tests] Erreur 1
+
+####
+#### Execution avec Valgrind
+####
+(nil)test_error_malloc
+Done
+test_error_malloc2
+Done
+test_error_malloc3
+Done

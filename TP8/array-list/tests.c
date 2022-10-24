@@ -151,7 +151,7 @@ void test_error_malloc(void)
 {
   __remaining_alloc = 0;
   list_t* l = list_create();
-  print("%p",l);
+  printf("%p",l);
   tps_assert(l == NULL);
 }
 void test_error_malloc2(void)
