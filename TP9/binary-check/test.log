@@ -1,0 +1,61 @@
+
+####
+#### Compilation
+####
+gcc -c checked-int.c -g
+gcc -c tests.c -g
+gcc checked-int.o tests.o -o tests -g
+
+####
+#### Execution avec Valgrind
+####
+
+####
+#### Test 0
+####
+test_encode_decode
+Done
+
+####
+#### Test 1
+####
+test_encode
+Done
+test_encode_decode
+Done
+
+####
+#### Test 2
+####
+test_check
+Done
+test_encode
+Done
+test_encode_decode
+Done
+
+####
+#### Test 3
+####
+test_decode_null
+Done
+test_check
+Done
+test_encode
+Done
+test_encode_decode
+Done
+
+####
+#### Test 4
+####
+test_decode_p
+Done
+test_decode_null
+Done
+test_check
+Done
+test_encode
+Done
+test_encode_decode
+Done
