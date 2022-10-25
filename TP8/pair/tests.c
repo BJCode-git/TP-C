@@ -7,12 +7,16 @@ TEST_INIT_GLOBAL
 
 void test_create(void)
 {
+  printf("test create\n");
+
   __remaining_alloc = -1; // Par de problème d'allocation
 
   int a = 1, b = 2;
   pair_t *pair = pair_create(&a, &b);
+  printf("pair cree\n");
 
   int *pfirst = (int*)pair_get_first(pair);
+  printf("first obtenu\n");
   int first = *pfirst;
 
   tps_assert(first == 1);
@@ -73,9 +77,11 @@ void test_hidden_struct(void)
 
 int main(void)
 {
+
   TEST(test_create);
   TEST(test_get_second);
   TEST(test_swap);
   TEST(test_error_malloc);
   TEST(test_hidden_struct);
+
 }

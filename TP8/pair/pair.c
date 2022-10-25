@@ -10,12 +10,13 @@
 /**
   create a pair of elements
 */
-pair_t *pair_create(void *first, void *second){
-    pair_t *p = malloc(sizeof(pair_t));
+pair_t *pair_create(void *f, void *s){
+    pair_t *p = NULL;
+    p=malloc(sizeof(pair_t));
     if(p==NULL)
         return NULL;
-    p->first = NULL;
-    p->second = NULL;
+    p->first = f;
+    p->second = s;
     return p;
 }
 
@@ -41,9 +42,9 @@ void *pair_get_second(pair_t *pair){
   free the pair but not the element
 */
 void pair_free(pair_t *pair){
+
     if(pair!=NULL){
-        free(pair->first);
-        free(pair->second);
+      free(pair);
     }
 }
 

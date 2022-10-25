@@ -1,4 +1,4 @@
-pair.o: pair.c pair.h
+pair.o: pair.c pair.h tps_unit_test.h
 	gcc -c pair.c -g
 tests.o: pair.h tps_unit_test.h
 	gcc -c tests.c -g
