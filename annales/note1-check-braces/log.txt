@@ -1,0 +1,503 @@
+
+ *** Nouvelle execution *** 
+ligne lu : /*
+ 
+ligne lu :   Simple DirectMedia Layer
+ 
+ligne lu :   Copyright (C) 1997-2021 Sam Lantinga <slouken@libsdl.org>
+ 
+ligne lu : 
+ 
+ligne lu :   This software is provided 'as-is', without any express or implied
+ 
+ligne lu :   warranty.  In no event will the authors be held liable for any damages
+ 
+ligne lu :   arising from the use of this software.
+ 
+ligne lu : 
+ 
+ligne lu :   Permission is granted to anyone to use this software for any purpose,
+ 
+ligne lu :   including commercial applications, and to alter it and redistribute it
+ 
+ligne lu :   freely, subject to the following restrictions:
+ 
+ligne lu : 
+ 
+ligne lu :   1. The origin of this software must not be misrepresented; you must not
+ 
+ligne lu :      claim that you wrote the original software. If you use this software
+ 
+ligne lu :      in a product, an acknowledgment in the product documentation would be
+ 
+ligne lu :      appreciated but is not required.
+ 
+ligne lu :   2. Altered source versions must be plainly marked as such, and must not be
+ 
+ligne lu :      misrepresented as being the original software.
+ 
+ligne lu :   3. This notice may not be removed or altered from any source distribution.
+ 
+ligne lu : */
+ 
+ligne lu : #include "../../SDL_internal.h"
+ 
+ligne lu : 
+ 
+ligne lu : #if SDL_AUDIO_DRIVER_ANDROID
+ 
+ligne lu : 
+ 
+ligne lu : /* Output audio to Android */
+ 
+ligne lu : 
+ 
+ligne lu : #include "SDL_audio.h"
+ 
+ligne lu : #include "../SDL_audio_c.h"
+ 
+ligne lu : #include "SDL_androidaudio.h"
+ 
+ligne lu : 
+ 
+ligne lu : #include "../../core/android/SDL_android.h"
+ 
+ligne lu : 
+ 
+ligne lu : #include <android/log.h>
+ 
+ligne lu : 
+ 
+ligne lu : static SDL_AudioDevice* audioDevice = NULL;
+ 
+ligne lu : static SDL_AudioDevice* captureDevice = NULL;
+ 
+ligne lu : 
+ 
+ligne lu : static int
+ 
+ligne lu : ANDROIDAUDIO_OpenDevice(_THIS, void *handle, const char *devname, int iscapture)
+ 
+ligne lu : {
+ 
+{ : ligne 39 , position : 0 
+ligne lu :     SDL_AudioFormat test_format;
+ 
+ligne lu : 
+ 
+ligne lu :     SDL_assert((captureDevice == NULL) || !iscapture);
+ 
+ligne lu :     SDL_assert((audioDevice == NULL) || iscapture);
+ 
+ligne lu : 
+ 
+ligne lu :     if (iscapture) {
+ 
+{ : ligne 45 , position : 19 
+ligne lu :         captureDevice = this;
+ 
+ligne lu :     } else {
+ 
+} : ligne 47 , position : 4 
+{ : ligne 47 , position : 11 
+ligne lu :         audioDevice = this;
+ 
+ligne lu :     }
+ 
+} : ligne 49 , position : 4 
+ligne lu : 
+ 
+ligne lu :     this->hidden = (struct SDL_PrivateAudioData *) SDL_calloc(1, (sizeof *this->hidden));
+ 
+ligne lu :     if (this->hidden == NULL) {
+ 
+{ : ligne 52 , position : 30 
+ligne lu :         return SDL_OutOfMemory();
+ 
+ligne lu :     }
+ 
+} : ligne 54 , position : 4 
+ligne lu : 
+ 
+ligne lu :     test_format = SDL_FirstAudioFormat(this->spec.format);
+ 
+ligne lu :     while (test_format != 0) { /* no "UNKNOWN" constant */
+ 
+{ : ligne 57 , position : 29 
+ligne lu :         if ((test_format == AUDIO_U8) ||
+ 
+ligne lu : 			(test_format == AUDIO_S16) ||
+ 
+ligne lu : 			(test_format == AUDIO_F32)) {
+ 
+{ : ligne 60 , position : 31 
+ligne lu :             this->spec.format = test_format;
+ 
+ligne lu :             break;
+ 
+ligne lu :         }
+ 
+} : ligne 63 , position : 8 
+ligne lu :         test_format = SDL_NextAudioFormat();
+ 
+ligne lu :     }
+ 
+} : ligne 65 , position : 4 
+ligne lu : 
+ 
+ligne lu :     if (test_format == 0) {
+ 
+{ : ligne 67 , position : 26 
+ligne lu :         /* Didn't find a compatible format :( */
+ 
+ligne lu :         return SDL_SetError("No compatible audio format!");
+ 
+ligne lu :     }
+ 
+} : ligne 70 , position : 4 
+ligne lu : 
+ 
+ligne lu :     if (Android_JNI_OpenAudioDevice(iscapture, &this->spec) < 0) {
+ 
+{ : ligne 72 , position : 65 
+ligne lu :         return -1;
+ 
+ligne lu :     }
+ 
+} : ligne 74 , position : 4 
+ligne lu : 
+ 
+ligne lu :     SDL_CalculateAudioSpec(&this->spec);
+ 
+ligne lu : 
+ 
+ligne lu :     return 0;
+ 
+ligne lu : }
+ 
+} : ligne 79 , position : 0 
+ligne lu : 
+ 
+ligne lu : static void
+ 
+ligne lu : ANDROIDAUDIO_PlayDevice(_THIS)
+ 
+ligne lu : {
+ 
+{ : ligne 83 , position : 0 
+ligne lu :     Android_JNI_WriteAudioBuffer();
+ 
+ligne lu : }
+ 
+} : ligne 85 , position : 0 
+ligne lu : 
+ 
+ligne lu : static Uint8 *
+ 
+ligne lu : ANDROIDAUDIO_GetDeviceBuf(_THIS)
+ 
+ligne lu : {
+ 
+{ : ligne 89 , position : 0 
+ligne lu :     return Android_JNI_GetAudioBuffer();
+ 
+ligne lu : }
+ 
+} : ligne 91 , position : 0 
+ligne lu : 
+ 
+ligne lu : static int
+ 
+ligne lu : ANDROIDAUDIO_CaptureFromDevice(_THIS, void *buffer, int buflen)
+ 
+ligne lu : {
+ 
+{ : ligne 95 , position : 0 
+ligne lu :     return Android_JNI_CaptureAudioBuffer(buffer, buflen);
+ 
+ligne lu : }
+ 
+} : ligne 97 , position : 0 
+ligne lu : 
+ 
+ligne lu : static void
+ 
+ligne lu : ANDROIDAUDIO_FlushCapture(_THIS)
+ 
+ligne lu : {
+ 
+{ : ligne 101 , position : 0 
+ligne lu :     Android_JNI_FlushCapturedAudio();
+ 
+ligne lu : }
+ 
+} : ligne 103 , position : 0 
+ligne lu : 
+ 
+ligne lu : static void
+ 
+ligne lu : ANDROIDAUDIO_CloseDevice(_THIS)
+ 
+ligne lu : {
+ 
+{ : ligne 107 , position : 0 
+ligne lu :     /* At this point SDL_CloseAudioDevice via close_audio_device took care of terminating the audio 
+ligne lu :  thread
+ 
+ligne lu :        so it's safe to terminate the Java side buffer and AudioTrack
+ 
+ligne lu :      */
+ 
+ligne lu :     Android_JNI_CloseAudioDevice(this->iscapture);
+ 
+ligne lu :     if (this->iscapture) {
+ 
+{ : ligne 113 , position : 25 
+ligne lu :         SDL_assert(captureDevice == this);
+ 
+ligne lu :         captureDevice = NULL;
+ 
+ligne lu :     } else {
+ 
+} : ligne 116 , position : 4 
+{ : ligne 116 , position : 11 
+ligne lu :         SDL_assert(audioDevice == this);
+ 
+ligne lu :         audioDevice = NULL;
+ 
+ligne lu :     }
+ 
+} : ligne 119 , position : 4 
+ligne lu :     SDL_free(this->hidden);
+ 
+ligne lu : }
+ 
+} : ligne 121 , position : 0 
+ligne lu : 
+ 
+ligne lu : static int
+ 
+ligne lu : ANDROIDAUDIO_Init(SDL_AudioDriverImpl * impl)
+ 
+ligne lu : {
+ 
+{ : ligne 125 , position : 0 
+ligne lu :     /* Set the function pointers */
+ 
+ligne lu :     impl->OpenDevice = ANDROIDAUDIO_OpenDevice;
+ 
+ligne lu :     impl->PlayDevice = ANDROIDAUDIO_PlayDevice;
+ 
+ligne lu :     impl->GetDeviceBuf = ANDROIDAUDIO_GetDeviceBuf;
+ 
+ligne lu :     impl->CloseDevice = ANDROIDAUDIO_CloseDevice;
+ 
+ligne lu :     impl->CaptureFromDevice = ANDROIDAUDIO_CaptureFromDevice;
+ 
+ligne lu :     impl->FlushCapture = ANDROIDAUDIO_FlushCapture;
+ 
+ligne lu : 
+ 
+ligne lu :     /* and the capabilities */
+ 
+ligne lu :     impl->HasCaptureSupport = SDL_TRUE;
+ 
+ligne lu :     impl->OnlyHasDefaultOutputDevice = 1;
+ 
+ligne lu :     impl->OnlyHasDefaultCaptureDevice = 1;
+ 
+ligne lu : 
+ 
+ligne lu :     return 1;   /* this audio target is available. */
+ 
+ligne lu : }
+ 
+} : ligne 140 , position : 0 
+ligne lu : 
+ 
+ligne lu : AudioBootStrap ANDROIDAUDIO_bootstrap = {
+ 
+{ : ligne 142 , position : 40 
+ligne lu :     "android", "SDL Android audio driver", ANDROIDAUDIO_Init, 0
+ 
+ligne lu : };
+ 
+} : ligne 144 , position : 0 
+ligne lu : 
+ 
+ligne lu : /* Pause (block) all non already paused audio devices by taking their mixer lock */
+ 
+ligne lu : void ANDROIDAUDIO_PauseDevices(void)
+ 
+ligne lu : {
+ 
+{ : ligne 148 , position : 0 
+ligne lu :     /* TODO: Handle multiple devices? */
+ 
+ligne lu :     struct SDL_PrivateAudioData *private;
+ 
+ligne lu :     if(audioDevice != NULL && audioDevice->hidden != NULL) {
+ 
+{ : ligne 151 , position : 59 
+ligne lu :         private = (struct SDL_PrivateAudioData *) audioDevice->hidden;
+ 
+ligne lu :         if (SDL_AtomicGet(&audioDevice->paused)) {
+ 
+{ : ligne 153 , position : 49 
+ligne lu :             /* The device is already paused, leave it alone */
+ 
+ligne lu :             private->resume = SDL_FALSE;
+ 
+ligne lu :         }
+ 
+} : ligne 156 , position : 8 
+ligne lu :         else {
+ 
+{ : ligne 157 , position : 13 
+ligne lu :             SDL_LockMutex(audioDevice->mixer_lock);
+ 
+ligne lu :             SDL_AtomicSet(&audioDevice->paused, 1);
+ 
+ligne lu :             private->resume = SDL_TRUE;
+ 
+ligne lu :         }
+ 
+} : ligne 161 , position : 8 
+ligne lu :     }
+ 
+} : ligne 162 , position : 4 
+ligne lu : 
+ 
+ligne lu :     if(captureDevice != NULL && captureDevice->hidden != NULL) {
+ 
+{ : ligne 164 , position : 63 
+ligne lu :         private = (struct SDL_PrivateAudioData *) captureDevice->hidden;
+ 
+ligne lu :         if (SDL_AtomicGet(&captureDevice->paused)) {
+ 
+{ : ligne 166 , position : 51 
+ligne lu :             /* The device is already paused, leave it alone */
+ 
+ligne lu :             private->resume = SDL_FALSE;
+ 
+ligne lu :         }
+ 
+} : ligne 169 , position : 8 
+ligne lu :         else {
+ 
+{ : ligne 170 , position : 13 
+ligne lu :             SDL_LockMutex(captureDevice->mixer_lock);
+ 
+ligne lu :             SDL_AtomicSet(&captureDevice->paused, 1);
+ 
+ligne lu :             private->resume = SDL_TRUE;
+ 
+ligne lu :         }
+ 
+} : ligne 174 , position : 8 
+ligne lu :     }
+ 
+} : ligne 175 , position : 4 
+ligne lu : }
+ 
+} : ligne 176 , position : 0 
+ligne lu : 
+ 
+ligne lu : /* 
+ 
+ligne lu : 
+ 
+ligne lu : Resume (unblock) all non already paused 
+ 
+ligne lu : 
+ 
+ligne lu : 
+ 
+ligne lu : 
+ 
+ligne lu : 
+ 
+ligne lu :  This is just a fake line to make the algorithm fails
+ 
+ligne lu : 
+ 
+ligne lu : 
+ 
+ligne lu : audio devices by releasing their mixer lock */
+ 
+ligne lu : void ANDROIDAUDIO_ResumeDevices(void)
+ 
+ligne lu : {
+ 
+{ : ligne 190 , position : 0 
+ligne lu :     /* TODO: Handle multiple devices? */
+ 
+ligne lu :     struct SDL_PrivateAudioData *private;
+ 
+ligne lu :     if(audioDevice != NULL && audioDevice->hidden != NULL) {
+ 
+{ : ligne 193 , position : 59 
+ligne lu :         private = (struct SDL_PrivateAudioData *) audioDevice->hidden;
+ 
+ligne lu :         if (private->resume) {
+ 
+{ : ligne 195 , position : 29 
+ligne lu :             SDL_AtomicSet(&audioDevice->paused, 0);
+ 
+ligne lu :             private->resume = SDL_FALSE;
+ 
+ligne lu :             SDL_UnlockMutex(audioDevice->mixer_lock);
+ 
+ligne lu :         }
+ 
+} : ligne 199 , position : 8 
+ligne lu :     }
+ 
+} : ligne 200 , position : 4 
+ligne lu : 
+ 
+ligne lu :     if(captureDevice != NULL && captureDevice->hidden != NULL) {
+ 
+{ : ligne 202 , position : 63 
+ligne lu :         private = (struct SDL_PrivateAudioData *) captureDevice->hidden;
+ 
+ligne lu :         if (private->resume) {
+ 
+{ : ligne 204 , position : 29 
+ligne lu :             SDL_AtomicSet(&captureDevice->paused, 0);
+ 
+ligne lu :             private->resume = SDL_FALSE;
+ 
+ligne lu :             SDL_UnlockMutex(captureDevice->mixer_lock);
+ 
+ligne lu :         }
+ 
+} : ligne 208 , position : 8 
+ligne lu :     }
+ 
+} : ligne 209 , position : 4 
+ligne lu : }
+ 
+} : ligne 210 , position : 0 
+ligne lu : 
+ 
+ligne lu : #else 
+ 
+ligne lu : 
+ 
+ligne lu : void ANDROIDAUDIO_ResumeDevices(void) {}
+ 
+{ : ligne 214 , position : 38 
+} : ligne 214 , position : 39 
+ligne lu : void ANDROIDAUDIO_PauseDevices(void) {}
+ 
+{ : ligne 215 , position : 37 
+} : ligne 215 , position : 38 
+ligne lu : 
+ 
+ligne lu : #endif /* SDL_AUDIO_DRIVER_ANDROID */
+ 
+ligne lu : 
+ 
+ligne lu : /* vi: set ts=4 sw=4 expandtab: */
+ 

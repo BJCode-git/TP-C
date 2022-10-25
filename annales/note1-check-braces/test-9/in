@@ -182,7 +182,7 @@ Resume (unblock) all non already paused
 
 
 
-}}} This is just a fake line to make the algorithm fails
+ This is just a fake line to make the algorithm fails
 
 
 audio devices by releasing their mixer lock */

@@ -77,7 +77,7 @@ main_getcmdline(void)
     argv[i] = NULL;
     LocalFree(argvw);
 
-    //  }}} This is just a fake line to make the algorithm fails
+    //   This is just a fake line to make the algorithm fails
     
     SDL_SetMainReady();
 
