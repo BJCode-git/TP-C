@@ -10,6 +10,28 @@ gcc array-list.o tests.o -o tests -g
 ####
 #### Execution avec Valgrind
 ####
+test_create
+Done
+test_size
+Done
+test_prepend
+Done
+liste créeeprepend oksize oktest_size2
+Done
+list cree 
+test_get2
+Done
+test_set
+Done
+1 2 3 
+1 3 
+1 3 
+test_take
+Done
+1 2 3 
+1 10 2 3 
+test_insert
+Done
 (nil)test_error_malloc
 Done
 test_error_malloc2

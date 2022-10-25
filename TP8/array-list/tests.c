@@ -6,8 +6,8 @@ TEST_INIT_GLOBAL
 
 void printint(list_t *l){
   for(size_t i=0;i<l->size;i++)
-    printf("%i ",(int) *((int*)(l->list[i])));
-   printf("\n");
+    //printf("%i ",(int) *((int*)(l->list[i])));
+   //printf("\n");
 }
 
 int *create_int(int i)
@@ -59,16 +59,19 @@ void test_prepend(void)
 void test_size2(void)
 {
     list_t* l = list_create();
+    //printf("liste créee");
 
     for(int i = 0; i < 10000; i++)
     {
       list_prepend(l, create_int(i));
     }
+    //printf("prepend ok");
 
     for(int i = 0; i < 100000; i++)
     {
       tps_assert(list_size(l) == 10000);
     }
+     //printf("size ok");
 
     free_all(l);
     list_free(l);
@@ -81,6 +84,7 @@ void test_get2(void)
     {
       list_append(l, create_int(i));
     }
+    //printf("list cree \n");
 
     for(int i = 0; i < 100000; i++)
     {
@@ -151,7 +155,7 @@ void test_error_malloc(void)
 {
   __remaining_alloc = 0;
   list_t* l = list_create();
-  printf("%p",l);
+  //printf("%p",l);
   tps_assert(l == NULL);
 }
 void test_error_malloc2(void)
@@ -197,7 +201,6 @@ void test_error_malloc3(void)
 
 int main(void)
 {
-  /*
   TEST(test_create);
   TEST(test_size);
   TEST(test_prepend);
@@ -206,7 +209,6 @@ int main(void)
   TEST(test_set);
   TEST(test_take);
   TEST(test_insert);
-  */
   TEST(test_error_malloc);
   TEST(test_error_malloc2);
   TEST(test_error_malloc3);

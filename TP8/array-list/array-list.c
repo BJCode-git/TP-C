@@ -42,11 +42,11 @@ int list_append(list_t *l, void* n){
 
     if(l->size+1>=l->allocated){
         void **p=l->list;
-        p = realloc(l->list,(l->size+1)*sizeof(void*));
+        p = realloc(l->list,2*(l->size+1)*sizeof(void*));
         if(p==NULL)
             return 0;
         l->list = p;
-        l->allocated = l->size+1;
+        l->allocated = 2*(l->size+1);
     }
 
     l->list[l->size] = n;
@@ -61,13 +61,12 @@ int list_prepend(list_t *l, void* n){
 
     if(l->size+1>l->allocated){
         void **p=NULL;
-        p = realloc(l->list,(l->size+1)*sizeof(void*));
+        p = realloc(l->list,2*(l->size+1)*sizeof(void*));
         if(p==NULL)
             return 0;
-        free(l->list);
         l->list = p;
         //free(l->list);
-        l->allocated++;
+        l->allocated=2*(l->size+1);
         
     }
 
@@ -88,12 +87,12 @@ int list_insert(list_t *l,size_t idx, void* n){
 
     if(l->size+1>l->allocated){
         void **p;
-        p = realloc(l->list,(l->size+1)*sizeof(void*));
+        p = realloc(l->list,2*(l->size+1)*sizeof(void*));
         if(p==NULL)
             return 0;
         //free(l->list);
         l->list = p;
-        l->allocated++;
+        l->allocated=2*(l->size+1);
     }
 
     l->list[l->size]=n;
@@ -111,7 +110,9 @@ int list_insert(list_t *l,size_t idx, void* n){
 }
  
 void* list_get(list_t *l,size_t idx){
-    return l->list[idx];
+    if(idx<l->size)
+        return l->list[idx];
+    return l->list[l->size-1];
 }
 
 void list_set(list_t *l,size_t idx,void* n){
