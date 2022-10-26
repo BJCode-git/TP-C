@@ -69,13 +69,44 @@ PARFAIT
 
 #### Execution
 #### valgrind -q --leak-check=full --error-exitcode=43 ./carre
-947964381051621377
+947964382998890626
 ==> exitcode: 0
 
 #### Comparaison
 #### diff
-1c1
-< 947964381051621377
-\ Pas de fin de ligne à la fin du fichier
----
-> 947964382998890626
+
+####
+#### Test entrée/sortie : test-6
+####
+
+#### Execution
+#### valgrind -q --leak-check=full --error-exitcode=43 ./carre
+419648629638555626
+==> exitcode: 0
+
+#### Comparaison
+#### diff
+
+####
+#### Test entrée/sortie : test-7
+####
+
+#### Execution
+#### valgrind -q --leak-check=full --error-exitcode=43 ./carre
+578531165227219045
+==> exitcode: 0
+
+#### Comparaison
+#### diff
+
+####
+#### Test entrée/sortie : test-8
+####
+
+#### Execution
+#### valgrind -q --leak-check=full --error-exitcode=43 ./carre
+70702934441254757
+==> exitcode: 0
+
+#### Comparaison
+#### diff

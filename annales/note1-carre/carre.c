@@ -2,22 +2,24 @@
 #include <stdlib.h>
 #include <math.h>
 
-typedef unsigned long int ul;
+typedef unsigned long long int ul;
 
 int main(void){
 
     ul n=0,k=0, r=0;
-    scanf("%lu", &n);
+    scanf("%llu", &n);
     r = (ul) sqrt(n) -1;
 
     while(k<=r && (k*k+1)<n){
         k++;
     }
-    k = k*k+1;
-    if(n==k)
+    if(n==k*k+1)
         printf("PARFAIT");
-    else
-        printf("%lu",k);
+    else{
+        while(k*k+1<n)
+            k++;
+        printf("%lu",k*k+1);
+    }
 
 
     return 0;
