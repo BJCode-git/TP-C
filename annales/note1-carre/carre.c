@@ -18,7 +18,7 @@ int main(void){
     else{
         while(k*k+1<n)
             k++;
-        printf("%lu",k*k+1);
+        printf("%llu",k*k+1);
     }
 
 
