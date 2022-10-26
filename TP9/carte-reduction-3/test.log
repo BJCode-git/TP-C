@@ -10,6 +10,7 @@
 #### Execution
 #### valgrind -q --leak-check=full --error-exitcode=43 ./reduc
 TCEXC
+
 ==> exitcode: 0
 
 #### Comparaison
@@ -22,6 +23,7 @@ TCEXC
 #### Execution
 #### valgrind -q --leak-check=full --error-exitcode=43 ./reduc
 -1
+
 ==> exitcode: 0
 
 #### Comparaison
@@ -34,6 +36,7 @@ TCEXC
 #### Execution
 #### valgrind -q --leak-check=full --error-exitcode=43 ./reduc
 GIFDV
+
 ==> exitcode: 0
 
 #### Comparaison
@@ -45,3 +48,9 @@ GIFDV
 
 #### Execution
 #### valgrind -q --leak-check=full --error-exitcode=43 ./reduc
+-1
+
+==> exitcode: 0
+
+#### Comparaison
+#### diff
