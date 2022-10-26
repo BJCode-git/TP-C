@@ -47,7 +47,7 @@ int rec_ajout_code(char *c,int i, letters *l){
 		return 1;
 	}
 	else if(!('A'<=c[i] && c[i]<='Z')){
-		fclose(f);
+		//fclose(f);
 		return rec_ajout_code(c,i+1,l->successeurs[c[i]-'A']);
 	}
 	else{
