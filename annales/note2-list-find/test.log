@@ -1,0 +1,89 @@
+
+####
+#### Compilation
+####
+gcc -o tests tests.c list.c
+
+####
+#### Execution avec Valgrind
+####
+
+####
+#### Test 0
+####
+test_create
+Done
+test_append
+Done
+test_pop_first
+Done
+test_find
+Done
+
+####
+#### Test 1
+####
+test_find_positive
+Done
+test_create
+Done
+test_append
+Done
+test_pop_first
+Done
+test_find
+Done
+
+####
+#### Test 2
+####
+test_find_data
+Done
+test_find_positive
+Done
+test_create
+Done
+test_append
+Done
+test_pop_first
+Done
+test_find
+Done
+
+####
+#### Test 3
+####
+test_find_data_equals
+Done
+test_find_data
+Done
+test_find_positive
+Done
+test_create
+Done
+test_append
+Done
+test_pop_first
+Done
+test_find
+Done
+
+####
+#### Test 4
+####
+test_find_data_students
+Done
+test_find_data_equals
+Done
+test_find_data
+Done
+test_find_positive
+Done
+test_create
+Done
+test_append
+Done
+test_pop_first
+Done
+test_find
+Done

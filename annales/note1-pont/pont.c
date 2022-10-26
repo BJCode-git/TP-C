@@ -47,8 +47,8 @@ int main(int argc, char **argv){
 
     else{
         ul H2 =0;
-        float prix = 0;
-        float a = 0;
+        double prix = 0;
+        double a = 0;
 
         if(str_to_num(argv[3],&H2))
             return 42;
@@ -70,7 +70,7 @@ int main(int argc, char **argv){
                 for(ul i = 0;i<=N;i+=72){
                     prix+= 9047*i*a;
                     FILE *f=fopen("log.txt","a");
-                    fprintf(f,"Poteau place a %l m, cout ; %i\n\n",i, (int) 9047*i*a);
+                    fprintf(f,"Poteau place a %li m, cout ; %lf\n\n",i, (int) 9047*i*a);
                     fclose(f);
                 }
             }
@@ -78,7 +78,7 @@ int main(int argc, char **argv){
                 for(ul i = N-72;i>=0;i-=72){
                     prix+= 9047*i*a;
                     FILE *f=fopen("log.txt","a");
-                    fprintf(f,"Poteau place a %l m, cout ; %i\n\n",i,(int) 9047*i*a);
+                    fprintf(f,"Poteau place a %li m, cout ; %lf\n\n",i,9047*i*a);
                     fclose(f);
                 }
             }

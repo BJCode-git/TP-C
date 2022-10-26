@@ -74,32 +74,52 @@ void ll_free(ll_list *list) {
 // -------- Nouvelles fonctions à implémenter --------------
 
 void *ll_find(ll_list *list, int (*match)(void*)) {
-    (void)list;
+    if(list==NULL)
+        return NULL;
+    ll_node *n = list->first;
+    void * ret =NULL;
+    while (n!=NULL)
+    {
+        if(match(n->value)){
+            ret = n->value;
+            break;
+        }
+        n = n->next;
+    }
+    
     (void)match;
-    return NULL;
+    return ret;
 }
 
 int ll_match_positive_int(void *el) {
-    (void)el;
-    return 0;
+    return *( (int*) el) > 0;
 }
 
 
 void *ll_find_data(ll_list *list, int (*match)(void*,void*), void *data){
-    (void)list;
+
+    if(list==NULL)
+        return NULL;
+    ll_node *n = list->first;
+    void * ret =NULL;
+    while (n!=NULL)
+    {
+        if(match(n->value,data)){
+            ret = n->value;
+            break;
+        }
+        n = n->next;
+    }
+    
     (void)match;
-    (void)data;
-    return NULL;
+    return ret;
+
 }
 
 int ll_match_int_equals(void *el, void *data){
-    (void)el;
-    (void)data;
-    return 0;
+    return *( (int*) el) == *( (int*) data);
 }
 
 int ll_match_student(void *el, void *data){
-    (void)el;
-    (void)data;
-    return 0;
+    return ( (student_t*) el)->id == *( (unsigned long long*) data);
 }
