@@ -1,0 +1,9 @@
+
+####
+#### Compilation
+####
+gcc array_io.c tests.c -o tests -Wall -Werror -g
+
+####
+#### Execution du test
+####
