@@ -7,3 +7,11 @@ gcc array_io.c tests.c -o tests -Wall -Werror -g
 ####
 #### Execution du test
 ####
+
+####
+#### Execution Valgrind du test
+####
+test_1
+Done
+test_2
+Done

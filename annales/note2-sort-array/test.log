@@ -1,0 +1,18 @@
+
+####
+#### Compilation
+####
+rm -f *.o sort-array
+gcc sort.c sort-array.c -o sort-array -Wall -Werror -g
+
+####
+#### test erreur 1
+####
+
+####
+#### test erreur 2
+####
+
+####
+#### test-1
+####
