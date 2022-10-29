@@ -1,5 +1,11 @@
 #include "sort.h"
 
+int cmp(const void * first, const void * second ) {
+    int firstDouble = * (const double *) first;
+    int secondDouble = * (const double *) second;
+    return (int) (firstDouble - secondDouble);
+}
+
 void swap(double *t, int i, int j){
     if(i==j)
         return;

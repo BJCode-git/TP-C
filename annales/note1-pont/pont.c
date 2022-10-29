@@ -47,8 +47,8 @@ int main(int argc, char **argv){
 
     else{
         ul H2 =0;
-        double prix = 0;
-        double a = 0;
+        float prix = 0;
+        float a = 0;
 
         if(str_to_num(argv[3],&H2))
             return 42;
@@ -58,19 +58,19 @@ int main(int argc, char **argv){
             g_plus_ht=1;
 
         H = H < H2 ? H2 -H : H -H2;
-        a = H /N;
+        a = (float) H /(float) N;
 
-        //double d = sqrt(H*H+N*N);
-        //printf("N %lu ,H %lu, D %lf ,a %lf ",N,H,d,a);
+        //float d = sqrt(H*H+N*N);
+        //printf("N %lu ,H %lu, D %f ,a %f ",N,H,d,a);
         //a corriger : partir du point le plus haut 
         prix = 21534*sqrt(H*H+N*N);
 
         if(N >= 72){
             if(g_plus_ht){
-                for(ul i = 0;i<=N;i+=72){
+                for(ul i = 72;i<=N;i+=72){
                     prix+= 9047*i*a;
                     FILE *f=fopen("log.txt","a");
-                    fprintf(f,"Poteau place a %li m, cout ; %lf\n\n",i, (int) 9047*i*a);
+                    fprintf(f,"Poteau place a %li m, cout ; %f, a: %f || %f\n\n",i,9047*i*a,a,(float) H/N);
                     fclose(f);
                 }
             }
@@ -78,7 +78,7 @@ int main(int argc, char **argv){
                 for(ul i = N-72;i>=0;i-=72){
                     prix+= 9047*i*a;
                     FILE *f=fopen("log.txt","a");
-                    fprintf(f,"Poteau place a %li m, cout ; %lf\n\n",i,9047*i*a);
+                    fprintf(f,"Poteau place a %li m, cout ; %f, a: %f || %f\n\n",i,9047*i*a,a,(float) H/N);
                     fclose(f);
                 }
             }

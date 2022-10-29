@@ -38,7 +38,11 @@
 ####
 #### Test arguments/sortie : test-6
 ####
+
+####
+#### Test arguments/sortie : test-7
+####
 1c1
-< 2161968
+< 6091096
 ---
-> 2154369
+> 6093125

@@ -8,3 +8,59 @@ Poteau place a 28 m, cout ; 0.000000
 
 Poteau place a 28 m, cout ; 0.000000
 
+Poteau place a 28 m, cout ; 0.000000
+
+Poteau place a 28 m, cout ; 0.000000, a: 0.000000
+
+Poteau place a 28 m, cout ; 7599.480000, a: 0.030000
+
+Poteau place a 0 m, cout ; 0.000000, a: 0.010676 || 0.010676
+
+Poteau place a 72 m, cout ; 6954.277580, a: 0.010676 || 0.010676
+
+Poteau place a 144 m, cout ; 13908.555160, a: 0.010676 || 0.010676
+
+Poteau place a 216 m, cout ; 20862.832740, a: 0.010676 || 0.010676
+
+Poteau place a 28 m, cout ; 7599.480000, a: 0.030000 || 0.030000
+
+Poteau place a 0 m, cout ; 0.000000, a: 0.010676 || 0.010676
+
+Poteau place a 72 m, cout ; 6954.277580, a: 0.010676 || 0.010676
+
+Poteau place a 144 m, cout ; 13908.555160, a: 0.010676 || 0.010676
+
+Poteau place a 216 m, cout ; 20862.832740, a: 0.010676 || 0.010676
+
+Poteau place a 28 m, cout ; 7599.479980, a: 0.030000 || 0.030000
+
+Poteau place a 0 m, cout ; 0.000000, a: 0.010676 || 0.010676
+
+Poteau place a 72 m, cout ; 6954.277832, a: 0.010676 || 0.010676
+
+Poteau place a 144 m, cout ; 13908.555664, a: 0.010676 || 0.010676
+
+Poteau place a 216 m, cout ; 20862.833984, a: 0.010676 || 0.010676
+
+Poteau place a 100 m, cout ; 27141.000000, a: 0.030000 || 0.030000
+
+Poteau place a 28 m, cout ; 7599.479980, a: 0.030000 || 0.030000
+
+Poteau place a 28 m, cout ; 7599.479980, a: 0.030000 || 0.030000
+
+Poteau place a 72 m, cout ; 6954.277832, a: 0.010676 || 0.010676
+
+Poteau place a 144 m, cout ; 13908.555664, a: 0.010676 || 0.010676
+
+Poteau place a 216 m, cout ; 20862.833984, a: 0.010676 || 0.010676
+
+Poteau place a 28 m, cout ; 7599.479980, a: 0.030000 || 0.030000
+
+Poteau place a 28 m, cout ; 7599.479980, a: 0.030000 || 0.030000
+
+Poteau place a 72 m, cout ; 6954.277832, a: 0.010676 || 0.010676
+
+Poteau place a 144 m, cout ; 13908.555664, a: 0.010676 || 0.010676
+
+Poteau place a 216 m, cout ; 20862.833984, a: 0.010676 || 0.010676
+

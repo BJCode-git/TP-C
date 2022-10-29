@@ -3,7 +3,7 @@
 //#include "interrupteur.h"
 
 
- typedef unsigned long int ull;
+ typedef  long long int ull;
 
  
 int main(void){
@@ -13,15 +13,16 @@ int main(void){
     ull K = 0 ;
     
     
-    scanf("%lu",&N);
-    scanf("%lu",&K);
+    scanf("%lli",&N);
+    scanf("%lli",&K);
     
 
     ull mod = 1<<  N;
     mod--;
 
-
-    if(K!=0 && K%mod==0)
+    if(N==1 && K==1 )
+        printf("ON");
+    else if(K!=0 && mod!=0 && K%mod==0)
         printf("ON");
     else
         printf("OFF");
