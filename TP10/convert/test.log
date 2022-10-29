@@ -1,0 +1,17 @@
+
+####
+#### Compilation
+####
+cc     convert.c   -o convert
+
+####
+#### Test Erreur 1
+####
+
+####
+#### Test Erreur 2
+####
+
+####
+#### Test 0
+####
