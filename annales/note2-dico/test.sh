@@ -31,7 +31,7 @@ NOTE=0
 annoncer "Compilation"
 rm -f $TARGET
 echo "gcc -o $TARGET $TARGET.c -Wall -Wextra -Werror"
-gcc -o $TARGET $TARGET.c -Wall -Wextra -Werror >> $LOG 2>&1 || fail || exit 1
+gcc -o $TARGET $TARGET.c -g -Wall -Wextra -Werror -Wno-implicit-fallthrough  >> $LOG 2>&1 || fail || exit 1
 coloredEcho "OK" green
 
 NOTE=25
@@ -65,14 +65,14 @@ coloredEcho "OK (non effectué sur le serveur)" green
 
 ADD_NOTE=6
 annoncer "test 0"
-./$TARGET a | diff test-0/out - || fail
+valgrind --error-exitcode=43 --leak-check=full -q ./$TARGET a | diff test-0/out - || fail
 NOTE=$(( $NOTE+$ADD_NOTE ))
 coloredEcho "OK" green
 
 
 ADD_NOTE=6
 annoncer "test 1"
-./$TARGET programmaphobie | diff test-1/out - || fail
+valgrind --error-exitcode=43 --leak-check=full -q ./$TARGET programmaphobie | diff test-1/out - || fail
 NOTE=$(( $NOTE+$ADD_NOTE ))
 coloredEcho "OK" green
 
