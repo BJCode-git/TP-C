@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <locale.h>
 #include <wchar.h>
 #include "fonctions.h"
 #define min(a,b) (a <= b ? a : b)
@@ -10,11 +11,11 @@ int main(int argc,char **argv){
 	if(argc!=2){
 		return 1;
 	}
-	
-	FILE *f=  fopen("liste.de.mots.francais.frgut.txt","r+,ccs=UTF-8");
-	FILE *file = fopen("log.txt","w+,ccs=UTF-8");
+	setlocale (LC_CTYPE, "");//setlocale(LC_ALL, ".UTF-8");
+	FILE *f=  fopen("liste.de.mots.francais.frgut.txt","rt, ccs=UTF-8");
+	//FILE *file = fopen("log.txt","w+,ccs=UTF-8");
 
-	fwprintf(file,L"Recherche du mot \"%s\" f\n",argv[1]);
+	//fwprintf(file,L"Recherche du mot \"%s\" f\n",argv[1]);
 	if(f==NULL){
 		return 1;
 	} 
@@ -26,8 +27,8 @@ int main(int argc,char **argv){
 	l= mbstowcs(argument,argv[1],l);//(unsigned char *) argv[1];
 	argument[l]=L'\0';
 
-	wchar_t  ligne[35]; ligne[34]=L'\0';
-	wchar_t* mots_similaires[10];
+	wchar_t  ligne[35]; //ligne[34]=L'\0';
+	wchar_t *mots_similaires[10];
 
 	size_t count_total = 0; 
 	int cmp=1; 
@@ -44,21 +45,21 @@ int main(int argc,char **argv){
 		l2 =wcslen(ligne);
 		
 
-		fwprintf(file,L"\t ligne %lu, mot : %S | taille : %lu \n",n_ligne,ligne,l2);
+		//fwprintf(file,L"\t ligne %lu, mot : %S | taille : %lu \n",n_ligne,ligne,l2);
 
 		//cmp = cmpr_str(argument,ligne,file);//compare_string(argument,l,ligne,l2);
 		cmp = mywcscmp(argument,ligne);//,&file);
 
 		if(cmp==-1){
 
-			fwprintf(file,L"\t -> stop. %i \n",cmp);
+			//fwprintf(file,L"\t -> stop. %i \n",cmp);
 			break;
 
 		}
 		else if(cmp==0){
 
 			wprintf(L"Le mot \"%S\" existe.\n",argument);
-			fwprintf(file,L"Le mot \"%S\" existe. \n",argument);
+			//fwprintf(file,L"Le mot \"%S\" existe. \n",argument);
 			break;
 
 		}
@@ -68,6 +69,7 @@ int main(int argc,char **argv){
 
 				mots_similaires[count_total] = malloc((l2+1)*sizeof(wchar_t));
 				//mots_similaires[count_total][l2]=L'\0';
+				//wprintf(L"\t Ajout du mot : %S \n",ligne);
 				wcscpy(mots_similaires[count_total],ligne);
 		
 			}
@@ -75,7 +77,7 @@ int main(int argc,char **argv){
 			count_total++;
 
 		}
-		//fwprintf(file,L"-> continue parcours. %i \n",cmp);
+		////fwprintf(file,L"-> continue parcours. %i \n",cmp);
 
 	}
 
@@ -84,22 +86,29 @@ int main(int argc,char **argv){
 			free(mots_similaires[i]);
 		}
 	}
-	else{
-
-		for(size_t i=0; i< count_total && i<10;i++){
-			wprintf(L"%S\n",mots_similaires[i]);
-			free(mots_similaires[i]);
-		}
-		if(count_total>9)
-			wprintf(L"et %lu autres mots.\n",count_total-9);
-		
+	else if(count_total==0)
 		wprintf(L"Le mot \"%S\" n'existe pas.\n",argument);
+	else{
+			for(size_t i=0; i< count_total && i<10;i++){
+				wprintf(L"%S\n",mots_similaires[i]);
+				free(mots_similaires[i]);
+			}
+			if (count_total ==11)
+				wprintf(L"et 1 autre mot.\n");
+			else if(count_total>10){
+				wprintf(L"et %lu autres mots.\n",count_total-10);
+			}
+			
+			
+			//wprintf(L"mot ressemblant :%lu \n",count_total);
+		
+		
 
 	}
 
 	free(argument);
 	fclose(f);
-	fclose(file);
+	//fclose(file);
 
 	return 0;
 }
@@ -111,7 +120,7 @@ int main(int argc,char **argv){
 int main(int argc,char **argv){
 
 	if(argc!=2){
-		return 1;
+		return 1;fclos
 	}
 
 	FILE *f=fopen("liste.de.mots.francais.frgut.txt","r,ccs=UNICODE"), \

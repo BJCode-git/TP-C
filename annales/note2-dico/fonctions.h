@@ -192,16 +192,22 @@ int mywcscmp(wchar_t *s1, wchar_t *s2){//,FILE **f){
 
 	int ret = 2;
 	size_t i=0;
-
+	wchar_t c1, c2;
+	
 	while(s1[i]!=L'\0' && s2[i]!=L'\0'){
+		c1 = s1[i];
+		c2 = s2[i];
 
 		if(s1[i]<L'a' || L'z'<s1[i])
-			s1[i]= minimize(s1[i]);
+			c1= minimize(c1);
 		
 		if(s2[i]<L'a' || L'z'<s2[i])
-			s2[i]= minimize(s2[i]);
+			c2= minimize(c2);
 
-		ret = (int) s1[i] - (int) s2[i];
+		ret =  c1 - c2;
+
+		if(s1[i] - s2[i] != 0)
+			ret = 2;
 
 		if(ret!=0){
 			ret = ret < 0 ? -1 : 2 ;
@@ -215,9 +221,13 @@ int mywcscmp(wchar_t *s1, wchar_t *s2){//,FILE **f){
 		return 0;
 	}
 
+	else if(s1[i]==L'\0'){
+		return 1;
+	}
+
 	//fwprintf(*f,L"\t retourne %i \n", ret);
 
-	return 1;
+	return 2;
 }
 
 #endif

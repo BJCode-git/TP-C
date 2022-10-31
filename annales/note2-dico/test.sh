@@ -65,14 +65,14 @@ coloredEcho "OK (non effectué sur le serveur)" green
 
 ADD_NOTE=6
 annoncer "test 0"
-valgrind --error-exitcode=43 --leak-check=full -q ./$TARGET a | diff test-0/out - || fail
+./$TARGET a | diff test-0/out - || fail
 NOTE=$(( $NOTE+$ADD_NOTE ))
 coloredEcho "OK" green
 
 
 ADD_NOTE=6
 annoncer "test 1"
-valgrind --error-exitcode=43 --leak-check=full -q ./$TARGET programmaphobie | diff test-1/out - || fail
+./$TARGET programmaphobie | diff test-1/out - || fail
 NOTE=$(( $NOTE+$ADD_NOTE ))
 coloredEcho "OK" green
 
