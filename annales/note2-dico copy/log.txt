@@ -1,0 +1,3 @@
+Recherche du mot "a" f
+	 ligne 1, mot : a | taille : 1 
+Le mot "a" existe. 

@@ -1,0 +1,69 @@
+
+####
+#### Clean
+####
+
+####
+#### Compilation du programme de génération
+####
+gcc -o generer-plaque-main.o -c generer-plaque-main.c
+gcc -o generer-plaque.o -c generer-plaque.c
+gcc -o generer-plaque generer-plaque.o generer-plaque-main.o
+
+####
+#### Compilation
+####
+gcc custom-plaque.c generer-plaque.c -o custom-plaque 
+
+####
+#### Test 1
+####
+24941
+
+####
+#### Test 2
+####
+764992
+
+####
+#### Test 3
+####
+801
+
+####
+#### Test 4
+####
+24598
+
+####
+#### Test 5
+####
+25369
+
+####
+#### Test Valgrind
+####
+825
+
+####
+#### Test Erreur Arguments 1
+####
+
+####
+#### Test Erreur Arguments 2
+####
+
+####
+#### Test difficile 1
+####
+18845340854343027
+
+####
+#### Test difficile 2
+####
+762500037444064082
+
+####
+#### Test difficile 3
+####
+660390749767

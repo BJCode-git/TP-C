@@ -190,7 +190,7 @@ int mywcscmp(wchar_t *s1, wchar_t *s2){//,FILE **f){
 	// 1 si s1 est contenue dans s2
 	// +2 si s1 > S2
 
-	int ret = 2;
+	int ret = 0;
 	size_t i=0;
 	wchar_t c1, c2;
 	
@@ -206,7 +206,7 @@ int mywcscmp(wchar_t *s1, wchar_t *s2){//,FILE **f){
 
 		ret =  c1 - c2;
 
-		if(s1[i] - s2[i] != 0)
+		if(s1[i] - s2[i] != 0 && ret==0)
 			ret = 2;
 
 		if(ret!=0){

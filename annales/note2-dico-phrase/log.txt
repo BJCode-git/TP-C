@@ -1,0 +1,10 @@
+Argument: 
+ 	./exe pourquoi??? parcke! 
+Slices: 
+ 	"pourquoi???" "parcke!" 
+Non reconnu : 
+ 		 Recherche de "pourquoi???" 
+		 pourquoi???==pourquoi 
+	 Recherche de "parcke!" 
+		 parcke!!=parcmètre 
+parcke! 

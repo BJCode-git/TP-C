@@ -21,5 +21,6 @@ typedef struct Personne
  * c'est à dire 13 octets.
  * */
 char * generer_plaque(Personne p, unsigned long long n, char * plaque);
+char decalerCaractere(char c, int decalage);
 
 #endif
