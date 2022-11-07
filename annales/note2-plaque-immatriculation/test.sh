@@ -104,6 +104,7 @@ coloredEcho "OK" green
 
 NOTE=90
 
+
 annoncer "Test difficile 1"
 test_custom_plaque Onotin Barnegmagogia iamthebest
 

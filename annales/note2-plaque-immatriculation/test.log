@@ -6,14 +6,14 @@
 ####
 #### Compilation du programme de génération
 ####
-gcc -o generer-plaque-main.o -c generer-plaque-main.c
-gcc -o generer-plaque.o -c generer-plaque.c
-gcc -o generer-plaque generer-plaque.o generer-plaque-main.o
+gcc -o generer-plaque-main.o -c generer-plaque-main.c -g
+gcc -o generer-plaque.o -c generer-plaque.c -g
+gcc -o generer-plaque generer-plaque.o generer-plaque-main.o -g
 
 ####
 #### Compilation
 ####
-gcc custom-plaque.c generer-plaque.c -o custom-plaque 
+gcc custom-plaque.c generer-plaque.c -o custom-plaque -g
 
 ####
 #### Test 1

@@ -1,0 +1,34 @@
+gcc ca_malloc.c tests.c -o tests
+
+####
+#### Execution
+####
+test_ok
+Done
+test_ok_2
+Done
+test_erreur
+Done
+test_erreur_2
+Done
+test_erreur_3
+Done
+
+####
+#### Execution avec Valgrind
+####
+
+
+Overflow_error
+Overflow_error
+Overflow_error
+test_ok
+Done
+test_ok_2
+Done
+test_erreur
+Done
+test_erreur_2
+Done
+test_erreur_3
+Done

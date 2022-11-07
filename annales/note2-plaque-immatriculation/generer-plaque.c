@@ -32,13 +32,11 @@ char * generer_plaque(Personne p, unsigned long long n, char *plaque)
         plaque[i] = 'a' + i; 
     }
     plaque[12] = '\0';
-    
-    
+      
     // ensuite on décale les caractères en fonction numéro donné et de la position
     // dans la chaine.
 
-    //printf("\t Plaque initiale : \"%s\"\n",plaque);
-    
+    //printf("\t Plaque initiale : \"%s\"\n",plaque);    
     for(i = 0; i < 12; i++)
     {
         // on décale le ieme caractère de i positions
@@ -47,7 +45,6 @@ char * generer_plaque(Personne p, unsigned long long n, char *plaque)
         // de 0 modulo 27 correspond à la fin de la chaine
         int decalage = 1 + i + ( (n>>(i*5)) & 0X1F );
         //printf("%c %lli %i\n", plaque[i], ( (n>>(i*5)) & 0X1F ), decalage);
-        //printf("decalage brut: %i || decalage mod: %i \n",decalage,decalage%27);
         decalage %= 27;
         if(decalage == 0)
         {
