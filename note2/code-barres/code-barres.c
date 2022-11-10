@@ -39,7 +39,7 @@ int main(int argc, char **argv){
 		//fprintf(sortie,"%s\n",out);
 	}
 	else{
-		free(out);
+		//free(out);
 		return 4;
 	}
 

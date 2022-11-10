@@ -24,8 +24,11 @@ parser_return_type_t parse(const char * str, char ** out){
 
 	mot[6]='\0';
 	(*out)[k]= indice_dans_v1_key(mot);
-	if( (*out)[k]!='|' )
+	if( (*out)[k]!='|' ){
+		free(*out);
+		*out=NULL;
 		return PARSER_ERROR_WRONG_START;
+	}
 	j=0;
 
 
@@ -35,8 +38,11 @@ parser_return_type_t parse(const char * str, char ** out){
 		if(j==6){
 			(*out)[k]= indice_dans_v1_key(mot);
 			//printf("\t \"%c\" :\"%s\" \"\%c\" \n", indice_dans_v1_key(mot),mot,(*out)[k]);
-			if( (*out)[k]=='\0')
+			if( (*out)[k]=='\0'){
+				free(*out);
+				*out=NULL;
 				return PARSER_ERROR_WRONG_CODE;
+			}
 			j=0;
 			k++;
 			l_out++;
@@ -50,6 +56,8 @@ parser_return_type_t parse(const char * str, char ** out){
 
 	if( (*out)[l_out-1]!='|'){
 		//printf("end \n");
+		free(*out);
+		*out=NULL;
 		return PARSER_ERROR_WRONG_END;
 	}
 	(*out)[l_out-1]='\0';

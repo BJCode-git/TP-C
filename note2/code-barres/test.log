@@ -61,5 +61,18 @@ Done
 #### test.c : Test 1
 ####
 test_parse_error_1
-Error (line: 29) 
-assertion failed: decoded == NULL [ FAILED ]
+Done
+test_parse_error_2
+Done
+test_parse_error_3
+Done
+test_parse_1
+Done
+
+####
+#### PARTIE 2 spread > 1
+####
+
+####
+#### test-4
+####
