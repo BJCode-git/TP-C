@@ -50,3 +50,10 @@ HELLO
 ####
 #### test-3  (erreur format)
 ####
+
+####
+#### test.c : Test 0
+####
+test_parse_1
+Error (line: 20) 
+assertion failed: strcmp(decoded, "R") == 0 [ FAILED ]

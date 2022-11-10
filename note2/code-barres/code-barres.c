@@ -38,6 +38,10 @@ int main(int argc, char **argv){
 		fprintf(sortie,"\n");
 		//fprintf(sortie,"%s\n",out);
 	}
+	else{
+		free(out);
+		return 4;
+	}
 
 	free(out);
 
