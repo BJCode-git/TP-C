@@ -25,14 +25,21 @@ int main(int argc, char **argv){
 
 
 	char ligne[2000];
-	char out[500];
+	char *out;//=calloc(500,sizeof(char));
 
 	fgets(ligne,2000,f);
-	parser_return_type_t retour = parse(ligne,(char**)&out);
+	parser_return_type_t retour = parse(ligne,&out);
 
-	if(retour==PARSER_OK)
-		fprintf(sortie,"%s",out);
+	if(retour==PARSER_OK){
+		for(int i=0;out[i]!='\0';i++){
+			if(out[i]!='|')
+				fputc(out[i],sortie);
+		}
+		fprintf(sortie,"\n");
+		//fprintf(sortie,"%s\n",out);
+	}
 
+	free(out);
 
 	return 0;
 }
