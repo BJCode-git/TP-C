@@ -76,3 +76,5 @@ Done
 ####
 #### test-4
 ####
+*** stack smashing detected ***: terminated
+Aborted (core dumped)
