@@ -1,0 +1,5 @@
+gcc ca_malloc.c tests.c -o tests
+
+####
+#### Execution
+####
