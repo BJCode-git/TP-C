@@ -14,14 +14,25 @@ parser_return_type_t parse(const char * str, char ** out){
 	*out= calloc(50,sizeof(char));
 	//char *tab=*out;
 	short j=0;
-	int l_out=0;
+	short l_out=0;
 	short k=0;
 
-	for(short i=0;str[i]!='\0';i++){
+	for(short i=0;str[i]!='\0' && i<6;i++){
+		mot[j]=str[i];
+		j++;
+	}
+
+	mot[6]='\0';
+	(*out)[k]= indice_dans_v1_key(mot);
+	if( (*out)[k]!='|' )
+		return PARSER_ERROR_WRONG_START;
+	j=0;
+
+
+	for(short i=6;str[i]!='\0';i++){
 		mot[j]=str[i];
 		j++;
 		if(j==6){
-			mot[6]='\0';
 			(*out)[k]= indice_dans_v1_key(mot);
 			//printf("\t \"%c\" :\"%s\" \"\%c\" \n", indice_dans_v1_key(mot),mot,(*out)[k]);
 			if( (*out)[k]=='\0')
@@ -37,16 +48,11 @@ parser_return_type_t parse(const char * str, char ** out){
 	//printf("%c,%c\n",(*out)[0],(*out)[1]);
 	//printf("%i\n",l_out);
 
-
-	if((*out)[0]!='|'){
-		//printf("starts \n");
-		return PARSER_ERROR_WRONG_START;
-	}
-	else if( (*out)[l_out-1]!='|'){
+	if( (*out)[l_out-1]!='|'){
 		//printf("end \n");
 		return PARSER_ERROR_WRONG_END;
 	}
-	
+	(*out)[l_out-1]='\0';
 	/*
 	else if(j!=0){
 		return PARSER_ERROR_WRONG_END;

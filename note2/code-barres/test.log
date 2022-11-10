@@ -55,5 +55,11 @@ HELLO
 #### test.c : Test 0
 ####
 test_parse_1
-Error (line: 20) 
-assertion failed: strcmp(decoded, "R") == 0 [ FAILED ]
+Done
+
+####
+#### test.c : Test 1
+####
+test_parse_error_1
+Error (line: 29) 
+assertion failed: decoded == NULL [ FAILED ]
