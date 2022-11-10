@@ -15,9 +15,12 @@ int main(int argc, char **argv){
 		sortie = fopen(argv[2],"w");
 	}
 	f = fopen(argv[1],"r");
-	if(f==NULL || sortie==NULL){
+	if(f==NULL){
 		//printf("Erreur fichier \n");
-		return 1;
+		return 2;
+	}
+	else if(sortie==NULL){
+		return 3;
 	}
 
 
@@ -25,10 +28,10 @@ int main(int argc, char **argv){
 	char out[500];
 
 	fgets(ligne,2000,f);
-	parser_return_type_t retour = parse(ligne,out);
-	
+	parser_return_type_t retour = parse(ligne,(char**)&out);
+
 	if(retour==PARSER_OK)
-		fprintf(sortie,out);
+		fprintf(sortie,"%s",out);
 
 
 	return 0;

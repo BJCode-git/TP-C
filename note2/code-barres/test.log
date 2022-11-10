@@ -4,22 +4,9 @@
 ####
 rm -f *.out *.o tests code-barres
 gcc types.c -c -g -Wall
-gcc -c parser.c parser.o
-gcc: warning: parser.o: linker input file unused because linking not done
+gcc -c parser.c types.o -g -Wall
+gcc: warning: types.o: linker input file unused because linking not done
 gcc code-barres.c types.o parser.o -o code-barres -g -Wall
-code-barres.c: In function ‘main’:
-code-barres.c:28:51: warning: passing argument 2 of ‘parse’ from incompatible pointer type [-Wincompatible-pointer-types]
-   28 |         parser_return_type_t retour = parse(ligne,out);
-      |                                                   ^~~
-      |                                                   |
-      |                                                   char *
-In file included from code-barres.c:1:
-parser.h:6:54: note: expected ‘char **’ but argument is of type ‘char *’
-    6 | parser_return_type_t parse(const char * str, char ** out);
-      |                                              ~~~~~~~~^~~
-code-barres.c:31:32: warning: format not a string literal and no format arguments [-Wformat-security]
-   31 |                 fprintf(sortie,out);
-      |                                ^~~
 
 ####
 #### Compilation du programme tests
@@ -33,3 +20,35 @@ gcc tests.c types.o parser.o -o tests -g -Wall
 ####
 #### test erreur 2
 ####
+
+####
+#### test erreur 2 bis
+####
+
+####
+#### test erreur 3
+####
+
+####
+#### PARTIE 1 (utilisation du code V1)
+####
+
+####
+#### test-0
+####
+==16658== Invalid read of size 1
+==16658==    at 0x109482: parse (parser.c:30)
+==16658==    by 0x1092CA: main (code-barres.c:31)
+==16658==  Address 0x0 is not stack'd, malloc'd or (recently) free'd
+==16658== 
+==16658== 
+==16658== Process terminating with default action of signal 11 (SIGSEGV)
+==16658==  Access not within mapped region at address 0x0
+==16658==    at 0x109482: parse (parser.c:30)
+==16658==    by 0x1092CA: main (code-barres.c:31)
+==16658==  If you believe this happened as a result of a stack
+==16658==  overflow in your program's main thread (unlikely but
+==16658==  possible), you can try to increase the size of the
+==16658==  main thread stack using the --main-stacksize= flag.
+==16658==  The main thread stack size used in this run was 8388608.
+Segmentation fault (core dumped)
