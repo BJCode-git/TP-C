@@ -1,10 +1,6 @@
 #ifndef XMLP_HEADER
 #define XMLP_HEADER
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
 typedef enum parser_error_type_t {
     PARSER_OK,
     ERROR_UNABLE_TO_OPEN_FILE,

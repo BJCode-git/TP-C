@@ -80,5 +80,6 @@ test "test-4"
 test_err "test-5" 2
 
 test "test-6"
+test "test-7"
 
 exit 0
