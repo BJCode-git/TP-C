@@ -25,14 +25,17 @@ void test_2(void)
 void test_3(void)
 {
   char str[] = "texte           ";
+  printf("\"%s\"==\"%s\" \n",str,"texte\t\t");
   space_to_tab(str);
   tps_assert_str_equal(str,"texte\t\t");
+  
 }
 
 void test_4(void)
 {
   char str[] = "texte        ";
   space_to_tab(str);
+  printf("\"%s\"=\"%s\" \n",str,"texte\t     ");
   tps_assert_str_equal(str,"texte\t     ");
 }
 
@@ -40,6 +43,8 @@ void test_5(void)
 {
   char str[] = "   texte        texte   texte   texte     ";
   space_to_tab(str);
+
+  printf("\n \"%s\"==\"%s\" \n",str,"   texte\ttexte\ttexte\ttexte\t  ");
   tps_assert_str_equal(str,"   texte\ttexte\ttexte\ttexte\t  ");
 }
 
@@ -48,6 +53,7 @@ void test_6(void)
   char str[] = "texte    texte   texte   texte     ";
   space_to_tab(str);
   tps_assert_str_equal(str,"texte\t texte\t texte\t texte\t   ");
+  printf("\"%s\"=\"%s\" \n",str,"texte\t texte\t texte\t texte\t   ");
 }
 
 void test_7(void)

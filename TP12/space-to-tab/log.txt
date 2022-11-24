@@ -1,0 +1,22 @@
+	 i = 15 
+	 	 shift = 0 
+	 	 shift = 1 
+	 	 shift = 2 
+	 	 shift = 3 
+	 	 shift = 4 
+	 	 shift = 5 
+	 	 shift = 6 
+	 	 shift = 7 
+	 left_shift = 7 
+ "   texte	texte   texte   texte     " 
+	 i = 23 
+	 	 shift = 0 
+	 	 shift = 1 
+	 left_shift = 1 
+ "   texte	texte   texte	 texte     " 
+	 i = 31 
+	 	 shift = 0 
+	 	 shift = 1 
+	 	 shift = 2 
+	 left_shift = 2 
+ "   texte	texte   texte	 texte	  " 

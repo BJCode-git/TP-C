@@ -1,0 +1,30 @@
+
+####
+#### Compilation
+####
+gcc -g -Werror -Wall -Wextra -o space-to-tab.o -c space-to-tab.c
+gcc -g -Werror -Wall -Wextra -o tests.o -c tests.c
+gcc -o tests space-to-tab.o tests.o
+
+####
+#### Execution avec Valgrind
+####
+test_1
+Done
+test_2
+Done
+"texte           "=="texte		" 
+test_3
+Done
+"texte	     "="texte	     " 
+test_4
+Done
+
+ "   texte	texte   texte	 texte	  "=="   texte	texte	texte	texte	  " 
+test_5
+
+Error: assertion failed: str and "   texte\ttexte\ttexte\ttexte\t  " are not equal
+str = 
+"   texte	texte   texte	 texte	  "
+"   texte\ttexte\ttexte\ttexte\t  " = 
+"   texte	texte	texte	texte	  "
