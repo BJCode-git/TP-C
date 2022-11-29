@@ -55,17 +55,16 @@ int main(int argc, char **argv) {
 
 
   // free all the memory
-  /*
   object_t* obj;
   foreach(obj, GS.objects)
   {
     free(obj);
   }
-  bullet_t* bullet;
+  object_t* bullet;
   foreach(bullet, GS.bullets)
   {
     free(bullet);
-  }*/
+  }
   ll_free(GS.bullets);
   ll_free(GS.objects);
 

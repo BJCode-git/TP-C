@@ -12,14 +12,21 @@ void game_state_new(game_state_t * GS)
     GS->player_pos.x = 50;
     GS->player_pos.y = 250;
     GS->player_speed = 1.0;
-    GS->player_chargeur = FULL;
-    GS->cooldown_clock = clock(),
-    GS->objects = ll_create();
-    GS->bullets = ll_create();
     GS->life = 3;
     GS->score = 0;
+
+    GS->player_chargeur = FULL;
+    GS->cooldown_clock = clock();
+    GS->type_bullet = bullet_normal;
+
+
+    GS->objects = ll_create();
+    GS->bullets = ll_create();
+    
+    
     GS->boost_fqce_apparition_ennemi =1;
     GS->clock = GS->cooldown_clock;
+
     GS->width = 800;
     GS->height = 600;
 }
@@ -173,15 +180,46 @@ void resolve_player_collisions(game_state_t *GS) {
 void resolve_bullets_collisions(game_state_t *GS) {
 
     for(ll_iter * it = ll_start(GS->objects);
-       it != NULL; it = ll_iter_next(it))
+      it != NULL; it = ll_iter_next(it))
     {
         object_t *obj = ll_iter_value(it);
+       
 
+          for(ll_iter * it_b = ll_start(GS->bullets);
+          it_b != NULL; it_b = ll_iter_next(it_b))
+          {
+          
+          object_t *bullet = ll_iter_value(it_b);
+            /*
+           int deflagration = bullet->type ==bullet_explosive ? 100 : 0;
 
-        for(ll_iter * it_b = ll_start(GS->bullets);
-        it_b != NULL; it_b = ll_iter_next(it_b))
-        {
-            object_t *bullet = ll_iter_value(it_b);
+            if(bullet->type==bullet_laser){
+              int y_max = obj->pos.y + obj->radius, y_min = obj->pos.y - obj->radius;
+              if( ( obj->type==ennemi && bullet->pos.y-15 <=y_max && y_max<=bullet->pos.y+15) || 
+                  (obj->type==ennemi && bullet->pos.y-15 <=y_min && y_min<=bullet->pos.y+15) )
+              {
+                GS->score++;
+                ll_iter_remove(it);
+                ll_iter_remove(it_b);
+                free(it_b);
+                break;
+              }
+            }
+            else if(
+                distancePos(bullet->pos, obj->pos) < obj->radius + 5 + deflagration && obj->type==ennemi
+            )
+            {
+                GS->score++;
+                ll_iter_remove(it);
+                //ll_iter_remove(it_b);
+                if(bullet->type==bullet_normal){
+                  ll_iter_remove(it_b);
+                }
+                free(it_b);
+                break;
+                  
+            }
+            */
 
             if(
                 distancePos(bullet->pos, obj->pos) < obj->radius + 5 && obj->type==ennemi
@@ -193,7 +231,26 @@ void resolve_bullets_collisions(game_state_t *GS) {
                 ll_iter_remove(it);
                 break;
             }
+
         }
+    }
+}
+
+void update_bullet_type(game_state_t *GS){
+  if(last_key_pressed!=SDLK_RETURN)
+    return;
+
+  printf("Changement de balles \n");
+  if(GS->type_bullet >= bullet_laser)
+    GS->type_bullet = bullet_normal;
+  else
+    GS->type_bullet++;
+
+  for(ll_iter * it = ll_start(GS->bullets);
+       it != NULL; it = ll_iter_next(it))
+    {
+      object_t *bullet = ll_iter_value(it);
+      bullet->type = GS->type_bullet;
     }
 }
 
@@ -206,7 +263,7 @@ void update_bullets(game_state_t *GS, unsigned long long delta) {
         object_t *b = malloc(sizeof(*b));
         b->pos.x = GS->player_pos.x;
         b->pos.y = GS->player_pos.y;
-        b->type = bullet_normal;
+        b->type = GS->type_bullet;
         b->radius =0;
         GS->player_chargeur--;
         ll_append(GS->bullets, b);
@@ -230,6 +287,7 @@ void update_game(game_state_t *GS)
     unsigned long long delta = tps_getDeltaTime();
     update_objects(GS, delta);
     update_player_position(GS, delta);
+    //update_bullet_type(GS);
     update_bullets(GS, delta);
     resolve_player_collisions(GS);
     resolve_bullets_collisions(GS);

@@ -48,17 +48,23 @@ void draw_object(object_t *obj) {
   
   tps_fillEllipse(obj->pos.x, obj->pos.y, obj->radius,obj->radius);
 }
-void draw_bullet(object_t *obj) {
-  if(obj->type==bullet_normal)
+void draw_bullet(object_t *obj, game_state_t *GS) {
+  if(obj->type==bullet_normal){
     tps_setColor(0,255,0);
-  else if(obj->type==bullet_explosive)
-    tps_setColor(255,69,0);
-  else if (obj->type==bullet_laser)
-    tps_setColor(255,69,0);
-  tps_fillTriangle(
+    tps_fillTriangle(
     obj->pos.x, obj->pos.y, 
     obj->pos.x+30, obj->pos.y, 
     obj->pos.x+15, obj->pos.y+20);
+  }
+  else if(obj->type==bullet_explosive){
+    tps_setColor(255,69,0);
+    tps_fillEllipse(obj->pos.x, obj->pos.y, 20,20);
+  }
+  else if (obj->type==bullet_laser){
+    tps_setColor(138,43,226);
+    tps_fillRect(obj->pos.x, obj->pos.y,GS->width-obj->pos.x,10);
+  }//void tps_fillRect(int x, int y, int w, int h);
+  
 }
 
 /**
@@ -79,7 +85,7 @@ void draw_bullets(game_state_t *GS) {
     for(ll_iter * it = ll_start(GS->bullets);
        it != NULL; it = ll_iter_next(it))
     {
-      draw_bullet(ll_iter_value(it));
+      draw_bullet(ll_iter_value(it),GS);
     }
 }
 

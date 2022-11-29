@@ -81,6 +81,9 @@ typedef struct game_state_t {
   /// @brief La vitesse du joueur
   double player_speed;
 
+  /// @brief type de balle du joueur
+  type_object type_bullet;
+
   /// @brief Le chargeur du joueur
   int player_chargeur;
 

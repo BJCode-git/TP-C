@@ -43,6 +43,7 @@ Ensuite, vous pouvez ajouter les fonctionnalités suivantes au jeu:
 	-> ok
 
 * Ajouter un type de balle. En appuyant sur la touche Entrée le type de balle peut être modifié. Il y a 3 types de balles: normale, explosive et laser. La balle normale est la balle de base. La balle explosive détruit tous les ennemis dans un rayon de 100 pixels autour du première ennemi touché. La balle laser détruit tous les ennemis sur la ligne horizontale de la balle. Chaque type de balle a une couleur différente. Chaque type de balle a un temps de recharge différent (la balle normale est la plus rapide). Chaque type de balle a un nombre de balles dans le chargeur différent.
+	-> ok
 
 
 * Ajouter la possibilité de joueur à deux joueurs sur le même clavier (l'autre joueur utilise d'autres touches).

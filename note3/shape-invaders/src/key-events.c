@@ -6,7 +6,7 @@ int _direction_y = 0;
 int last_key_pressed = 0;
 
 void onKeyDown(int keyPressed) {
-    //printf("DOWN %i\n", keyPressed);
+    //if(keyPressed!=0) printf("DOWN %i\n", keyPressed);
     last_key_pressed = keyPressed;
     switch(keyPressed)
     {
@@ -43,4 +43,5 @@ void onKeyUp(int keyPressed) {
       _direction_x -= 1;
     break;
   }
+  keyPressed=0;
 }
