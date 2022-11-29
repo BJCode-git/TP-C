@@ -1,0 +1,88 @@
+#pragma once
+#include "list.h"
+#include "args.h"
+
+
+/**
+ * @defgroup Game Game Module
+ * @{
+ *
+*/
+
+
+
+#define ll_get_objects(GS, i) ((object_t*)ll_get((GS)->objects, (i)))
+
+#define it_object(it) ((object_t*)ll_iter_value(it))
+/**
+ * @brief Structure représentant une position à l'écran
+ */
+typedef struct position_t {
+  /// @brief  Les coordonnées x et y à l'écran
+  double x, y;
+} position_t;
+
+/**
+ * @brief Structure représentant un objet
+ * 
+ */
+typedef struct object_t {
+  /// @brief La position de l'objet à l'écran
+  position_t pos;
+  /// radius of the object
+  double radius;
+} object_t;
+
+typedef struct bullet_t {
+  /// @brief La position de l'objet à l'écran
+  position_t pos;
+} bullet_t;
+
+
+
+/**
+ * @brief Structure représentant l'état complet du jeu
+ * 
+ */
+typedef struct game_state_t {
+
+  /// @brief La position du joueur
+  position_t player_pos;
+
+  /// @brief La liste des objets
+  ll_list * objects;
+
+  /// @brief La liste des balles
+  ll_list * bullets;
+
+  /// @brief Les options du jeu choisis au démarrage
+  options_t options;
+
+  /// @brief how many lifes the player has
+  int life;
+  /// @brief Score, how many objects the player has killed
+  int score;
+
+  int width, height; /// size of the window
+} game_state_t;
+
+void game_state_new(game_state_t *  GS);
+
+/**
+ * @brief Fonction qui met à jour l'état du jeu à chaque frame
+ * 
+ * @param GS l'état du jeu courant
+ */
+void update_game(game_state_t *GS);
+
+
+// distance between two positions
+double distancePos(position_t p1, position_t p2);
+
+// distance between two positions
+double distanceXY(double x1, double y1, double x2, double y2);
+
+//get the square boundaries of the player
+void get_player_square(game_state_t *GS, int *x1, int *y1, int *x2, int *y2);
+
+/** @} */

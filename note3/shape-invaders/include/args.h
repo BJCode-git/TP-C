@@ -1,0 +1,25 @@
+#pragma once
+/**
+ * @defgroup Args Arg parser
+ * @{
+ *
+*/
+/**
+ * @brief structur to store the set of options given when the game is started
+ * 
+ */
+typedef struct options_t {
+    int difficulty; /// the difficulty of the game
+    char *save_path; /// the path to the save file to save
+    char *load_path; /// the path to the save file to load
+    unsigned char is_fixed_x; /// if the x position of the player is fixed
+} options_t;
+
+/**
+ * @brief parse the arguments given when the game is started
+ * 
+ * @return 0 if everything went well, 1 otherwise
+ */
+int parse_args(int argc, char **argv, options_t *opt);
+
+/**@}*/

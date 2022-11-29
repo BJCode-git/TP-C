@@ -1,3 +1,4 @@
+Entrée : "   texte        texte   texte   texte     " 
 	 i = 15 
 	 	 shift = 0 
 	 	 shift = 1 

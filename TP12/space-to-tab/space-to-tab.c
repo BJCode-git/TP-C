@@ -16,6 +16,7 @@ void space_to_tab(char *s){
 	FILE *f =fopen("log.txt","w");
 	//char *copy=calloc(l+1,sizeof(char));
 	//copy[l]='\0';
+	fprintf(f,"Entrée : \"%s\" \n",s);
 	for(int i=0;i<l;i++){
 		if((i+1)%8==0 && s[i]==' '){
 			
