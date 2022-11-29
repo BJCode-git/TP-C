@@ -49,7 +49,12 @@ void draw_object(object_t *obj) {
   tps_fillEllipse(obj->pos.x, obj->pos.y, obj->radius,obj->radius);
 }
 void draw_bullet(object_t *obj) {
-  tps_setColor(0,255,0);
+  if(obj->type==bullet_normal)
+    tps_setColor(0,255,0);
+  else if(obj->type==bullet_explosive)
+    tps_setColor(255,69,0);
+  else if (obj->type==bullet_laser)
+    tps_setColor(255,69,0);
   tps_fillTriangle(
     obj->pos.x, obj->pos.y, 
     obj->pos.x+30, obj->pos.y, 
@@ -101,6 +106,20 @@ void draw_life(game_state_t *GS) {
     tps_drawText(20, 20, life_text, 20);
 }
 
+void draw_score(game_state_t *GS) {
+    tps_setColor(220,20,60);
+    char score_text[100];
+    sprintf(score_text, "Score: %d", GS->score);
+    tps_drawText(GS->width/2, 20, score_text, 20);
+}
+
+void draw_chargeur(game_state_t *GS) {
+    tps_setColor(255,215,0);
+    char bullet_text[100];
+    sprintf(bullet_text, "Balles: %d", GS->player_chargeur);
+    tps_drawText(GS->width-100, 20, bullet_text, 20); 
+}
+
 
 void star_game_window(game_state_t *GS)
 {
@@ -126,6 +145,8 @@ void star_game_window(game_state_t *GS)
     draw_player(GS);
 
     draw_life(GS);
+    draw_chargeur(GS);
+    draw_score(GS);
     tps_render();
   }
 

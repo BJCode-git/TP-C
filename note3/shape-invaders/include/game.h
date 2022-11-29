@@ -19,10 +19,13 @@ long time_taken = t/CLOCKS_PER_SEC;
 */
 
 
+#define COOLDOWN 1 // en seconde
+#define FULL 3 // nb de balles
 
 #define ll_get_objects(GS, i) ((object_t*)ll_get((GS)->objects, (i)))
 
 #define it_object(it) ((object_t*)ll_iter_value(it))
+
 /**
  * @brief Structure représentant une position à l'écran
  */
@@ -38,7 +41,9 @@ typedef struct position_t {
 typedef enum type_object {
   joueur,
   ennemi,
-  bullet,
+  bullet_normal,
+  bullet_explosive,
+  bullet_laser,
   speed_bonus,
   life_bonus,
 
@@ -75,6 +80,12 @@ typedef struct game_state_t {
 
   /// @brief La vitesse du joueur
   double player_speed;
+
+  /// @brief Le chargeur du joueur
+  int player_chargeur;
+
+  /// @brief horloge du cooldown du joueur
+  clock_t cooldown_clock;
 
   /// @brief La liste des objets
   ll_list * objects;

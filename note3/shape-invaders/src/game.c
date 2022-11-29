@@ -12,12 +12,14 @@ void game_state_new(game_state_t * GS)
     GS->player_pos.x = 50;
     GS->player_pos.y = 250;
     GS->player_speed = 1.0;
+    GS->player_chargeur = FULL;
+    GS->cooldown_clock = clock(),
     GS->objects = ll_create();
     GS->bullets = ll_create();
     GS->life = 3;
     GS->score = 0;
     GS->boost_fqce_apparition_ennemi =1;
-    GS->clock = clock();
+    GS->clock = GS->cooldown_clock;
     GS->width = 800;
     GS->height = 600;
 }
@@ -198,14 +200,15 @@ void resolve_bullets_collisions(game_state_t *GS) {
 void update_bullets(game_state_t *GS, unsigned long long delta) {
     static unsigned long long last_bullet_time = 0;
     last_bullet_time += delta;
-    if(last_key_pressed == SDLK_SPACE && last_bullet_time > 1000)
+    if(last_key_pressed == SDLK_SPACE && last_bullet_time > 100 && GS->player_chargeur>0)
     {
         last_bullet_time = 0;
         object_t *b = malloc(sizeof(*b));
         b->pos.x = GS->player_pos.x;
         b->pos.y = GS->player_pos.y;
-        b->type = bullet;
+        b->type = bullet_normal;
         b->radius =0;
+        GS->player_chargeur--;
         ll_append(GS->bullets, b);
     }
 
@@ -233,12 +236,18 @@ void update_game(game_state_t *GS)
     create_random_object(GS);
 
     clock_t t; 
-    t = clock() - GS->clock;
-    long time_taken = t/CLOCKS_PER_SEC; // en secondes
+    t = clock();
+    long time_taken = (t- GS->clock)/CLOCKS_PER_SEC; // en secondes
     // On augmente la fqe d'apparitions toutes les 5 s
     if(time_taken>=5){
       GS->boost_fqce_apparition_ennemi+=time_taken/5;
-      GS->clock = clock();
+      GS->clock = t;
+    }
+
+    time_taken = (t- GS->cooldown_clock)/CLOCKS_PER_SEC;
+    if(time_taken>=COOLDOWN){
+      GS->cooldown_clock = t;
+      GS->player_chargeur = FULL;
     }
 
 }
