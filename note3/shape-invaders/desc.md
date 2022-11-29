@@ -23,9 +23,13 @@ git commit -am "shape-invaders"
 Ensuite, vous pouvez ajouter les fonctionnalités suivantes au jeu:
 
 * Ajouter une options `-h` qui affiche l'aide du programme (avec les options disponibles). Cette aide doit aussi être affichée si l'utilisateur entre une option invalide.
+	-> ok
 * Ajouter une option `-v` qui permet de choisir le nombre de vies initiales du joueur. Par défaut, le nombre de vies est de 3.
+	-> ok
 * Modifier la structure `object_t` afin de pouvoir gérer plusieurs types d'objets (par exemple, un ennemi, une balle ennemi, un bonus, etc.). Pour le moment on considère les objets existants comme des ennemis, et vous devez ajouter une génération aléatoire (moins fréquente) de bonus de vie. Lors de l'affichage d'un objet, faire en sorte que les bonus de vie s'affiche différemment des ennemis (choisir une forme différente ou une couleur différente). Lors de la collision entre un bonus et le joueur, le joueur gagne une vie.
+	-> ok
 * Ajouter un nouveau type de bonus (généré aléatoirement aussi avec sa propre forme et/ou couleur) permetant au joueur de se déplacer un peu plus vite. Chaque prise de bonus de vitesse augment la vitesse du joueur de 20%. N'hésitez pas à modifier les structures et pensez à sauvegarder et charger cette information dans les fichiers de sauvegarde.
+	-> ok
 * Ajouter un test dans `tests.c` permettant de tester une des fonctions de collision.
 * Faire en sorte que l'option difficulté du jeu influe sur la probabilité d'apparition des ennemis et des bonus. Faire en sorte que la probabilité d'apparition des ennemis augmente au fil du temps.
 * Ajouter un code de triche! Si la personne choisit comme fichier de sauvegarde "shapeofyou.ed" le joueur ne perd jamais de vie (une collision avec un ennemi détruit l'ennemi).

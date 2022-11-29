@@ -11,6 +11,7 @@ void game_state_new(game_state_t * GS)
 {
     GS->player_pos.x = 50;
     GS->player_pos.y = 250;
+    GS->player_speed = 1.0;
     GS->objects = ll_create();
     GS->bullets = ll_create();
     GS->life = 3;
@@ -49,8 +50,19 @@ void create_random_object(game_state_t *GS) {
     o->radius = 20;
     ll_append(GS->objects, o);
   }
+  // je mets des else if pour ne pas surcharge avec trop d'objets 
+  // et ne pas avoir éventuellement à rajouter 3 objets lors d'un même appel à create_random_object
   else if(rand()%80==0){
     object_t *o = malloc(sizeof(*o));
+    o->type = life_bonus;
+    o->pos.x = 600;
+    o->pos.y = (int)(rand() % 500);
+    o->radius = 20;
+    ll_append(GS->objects, o);
+  }
+  else if(rand()%80==0){
+    object_t *o = malloc(sizeof(*o));
+    o->type = speed_bonus;
     o->pos.x = 600;
     o->pos.y = (int)(rand() % 500);
     o->radius = 20;
@@ -62,9 +74,9 @@ void create_random_object(game_state_t *GS) {
 void update_player_position(game_state_t *GS, unsigned long long delta) {
   if(!GS->options.is_fixed_x)
   {
-    GS->player_pos.x += _direction_x*(delta/1000.0*200);
+    GS->player_pos.x += GS->player_speed*_direction_x*(delta/1000.0*200);
   }
-  GS->player_pos.y += _direction_y*(delta/1000.0*200);
+  GS->player_pos.y += GS->player_speed*_direction_y*(delta/1000.0*200);
   if(GS->player_pos.y < PLAYER_SIZE/2)
   {
     GS->player_pos.y = PLAYER_SIZE/2;
@@ -128,7 +140,12 @@ void resolve_player_collisions(game_state_t *GS) {
             && obj->pos.y > y1 - obj->radius
           )        )
         {
-            GS->life=  obj->type == ennemi ? GS->life-1 : GS->life+1;
+            if(obj->type==ennemi)
+              GS->life--;
+            else if(obj->type==life_bonus)
+              GS->life++;
+            else if(obj->type==speed_bonus)
+              GS->player_speed*=1.2;
             ll_iter_remove(it);
             continue;
         }
