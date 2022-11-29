@@ -67,8 +67,68 @@ void test_failed_save_load(void)
   tps_assert(save(&GS) == 0);
 }
 
+void test_collision(){
+
+  game_state_t GS;
+  game_state_new(&GS);
+  GS.player_pos.x = 50;
+  GS.player_pos.y = 250;
+  GS.life =3;
+
+  // cree ennemi
+  object_t *o = malloc(sizeof(*o));
+    o->pos.x = 50;
+    o->type =ennemi;
+    o->pos.y = 250;
+    o->radius = 20;
+  ll_append(GS.objects, o);
+
+  resolve_player_collisions(&GS);
+  tps_assert(GS.life == 2);
+
+  // cree bonus vie
+  o = malloc(sizeof(*o));
+    o->pos.x = 50;
+    o->type = life_bonus;//speed_bonus
+    o->pos.y = 250;
+    o->radius = 20;
+  ll_append(GS.objects, o);
+  resolve_player_collisions(&GS);
+  tps_assert(GS.life == 3);
+
+  // cree bonus vitesse
+  o = malloc(sizeof(*o));
+    o->pos.x = 50;
+    o->type = speed_bonus;
+    o->pos.y = 250;
+    o->radius = 20;
+  ll_append(GS.objects, o);
+  resolve_player_collisions(&GS);
+  tps_assert(GS.player_speed == 1.2);
+
+  // cree ennemi
+  o = malloc(sizeof(*o));
+    o->pos.x = 100;
+    o->type =ennemi;
+    o->pos.y = 250;
+    o->radius = 20;
+  ll_append(GS.objects, o);
+
+  // cree bullet
+  o = malloc(sizeof(*o));
+    o->pos.x = 100;
+    o->type =ennemi;
+    o->pos.y = 250;
+    o->radius = 0;
+  ll_append(GS.bullets, o);
+  resolve_bullets_collisions(&GS);
+  tps_assert(GS.objects->size == 0);
+
+}
+
 int main(void)
 {
   TEST(test_save_load);
   TEST(test_failed_save_load);
+  TEST(test_collision);
 }

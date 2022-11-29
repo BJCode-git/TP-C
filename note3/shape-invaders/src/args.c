@@ -21,6 +21,7 @@ int parse_args(int argc, char **argv, options_t *opt){
     opt->save_path = NULL;
     opt->load_path = NULL;
     opt->is_fixed_x = 0;
+    opt->triche_active =0;
 
   int index;
   int c;
@@ -42,7 +43,9 @@ int parse_args(int argc, char **argv, options_t *opt){
         opt->difficulty = atoi(optarg);
         break;
       case 's':
-        opt->save_path = optarg;
+        opt->save_path = optarg; 
+        if(strcmp(opt->save_path,"shapeofyou.ed")==0)
+          opt->triche_active=1;
         break;
       case 'l':
         opt->load_path = optarg;

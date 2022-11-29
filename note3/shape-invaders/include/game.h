@@ -1,6 +1,15 @@
 #pragma once
 #include "list.h"
 #include "args.h"
+#include <time.h>
+
+/*
+clock_t t; 
+t = clock();
+//do smthg
+t = clock() - t;
+long time_taken = t/CLOCKS_PER_SEC;
+*/
 
 
 /**
@@ -80,6 +89,11 @@ typedef struct game_state_t {
   int life;
   /// @brief Score, how many objects the player has killed
   int score;
+
+  /// @brief boost qui augmente la fqce d'apparition des ennemis avec le temps;
+  int boost_fqce_apparition_ennemi;
+  /// @brief temps mesuré à la derniere augmentation du boost de fréquence 
+  clock_t clock; 
 
   int width, height; /// size of the window
 } game_state_t;

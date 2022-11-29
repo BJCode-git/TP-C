@@ -16,6 +16,8 @@ void game_state_new(game_state_t * GS)
     GS->bullets = ll_create();
     GS->life = 3;
     GS->score = 0;
+    GS->boost_fqce_apparition_ennemi =1;
+    GS->clock = clock();
     GS->width = 800;
     GS->height = 600;
 }
@@ -42,7 +44,7 @@ void get_player_square(game_state_t *GS, int *x1, int *y1, int *x2, int *y2)
 }
 
 void create_random_object(game_state_t *GS) {
-  if(rand()%40 == 0) {
+  if(rand()%(100/ (GS->options.difficulty *GS->boost_fqce_apparition_ennemi )) == 0) {
     object_t *o = malloc(sizeof(*o));
     o->pos.x = 600;
     o->type =ennemi;
@@ -52,7 +54,7 @@ void create_random_object(game_state_t *GS) {
   }
   // je mets des else if pour ne pas surcharge avec trop d'objets 
   // et ne pas avoir éventuellement à rajouter 3 objets lors d'un même appel à create_random_object
-  else if(rand()%80==0){
+  else if(rand()%(150 * GS->options.difficulty )==0){
     object_t *o = malloc(sizeof(*o));
     o->type = life_bonus;
     o->pos.x = 600;
@@ -60,7 +62,7 @@ void create_random_object(game_state_t *GS) {
     o->radius = 20;
     ll_append(GS->objects, o);
   }
-  else if(rand()%80==0){
+  else if(rand()%(150 * GS->options.difficulty )==0){
     object_t *o = malloc(sizeof(*o));
     o->type = speed_bonus;
     o->pos.x = 600;
@@ -140,8 +142,13 @@ void resolve_player_collisions(game_state_t *GS) {
             && obj->pos.y > y1 - obj->radius
           )        )
         {
-            if(obj->type==ennemi)
+            if(obj->type==ennemi){
               GS->life--;
+              if(GS->options.triche_active==1){
+                GS->life++;
+                GS->score++;
+              }
+            }
             else if(obj->type==life_bonus)
               GS->life++;
             else if(obj->type==speed_bonus)
@@ -152,7 +159,7 @@ void resolve_player_collisions(game_state_t *GS) {
     }
 }
 
-// resolve collision between the player and the objects
+// resolve collision between the bullet and the objects
 void resolve_bullets_collisions(game_state_t *GS) {
 
     for(ll_iter * it = ll_start(GS->objects);
@@ -216,4 +223,14 @@ void update_game(game_state_t *GS)
     resolve_player_collisions(GS);
     resolve_bullets_collisions(GS);
     create_random_object(GS);
+
+    clock_t t; 
+    t = clock() - GS->clock;
+    long time_taken = t/CLOCKS_PER_SEC; // en secondes
+    // On augmente la fqe d'apparitions toutes les 5 s
+    if(time_taken>=5){
+      GS->boost_fqce_apparition_ennemi+=time_taken/5;
+      GS->clock = clock();
+    }
+
 }

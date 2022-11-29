@@ -59,12 +59,23 @@ int save_pos(position_t *pos, FILE *out)
     return 1;
 }
 
+int save_speed(double *speed, FILE *out)
+{
+    WRITE_OR_FAIL(speed, sizeof(*speed), 1, out);
+    return 1;
+}
+
 int load_pos(position_t *pos, FILE *in)
 {
     READ_OR_FAIL(pos, sizeof(*pos), 1, in);
     return 1;
 }
 
+int load_speed(double *speed, FILE *in)
+{
+    READ_OR_FAIL(speed, sizeof(*speed), 1, in);
+    return 1;
+}
 
 int save_objects(game_state_t *GS, FILE *out)
 {
@@ -103,6 +114,7 @@ int save(game_state_t *GS)
         return 0;
     }
     if(   !save_pos(&GS->player_pos, out)
+        || !save_speed(&GS->player_speed,out)
        || !save_objects(GS, out)
        || !save_options(GS, out))
     {
@@ -122,11 +134,12 @@ void load_Options(game_state_t *GS){
 }
 
 int load(game_state_t *GS) {
-    
+
     FILE *in = fopen(GS->options.load_path, "rb");
     
     
     if(   !load_pos(&GS->player_pos, in)
+       || !load_speed(&GS->player_speed,in)
        || !load_objects(GS, in)
        || !load_options(GS, in))
     {
