@@ -44,6 +44,14 @@ void create_random_object(game_state_t *GS) {
   if(rand()%40 == 0) {
     object_t *o = malloc(sizeof(*o));
     o->pos.x = 600;
+    o->type =ennemi;
+    o->pos.y = (int)(rand() % 500);
+    o->radius = 20;
+    ll_append(GS->objects, o);
+  }
+  else if(rand()%80==0){
+    object_t *o = malloc(sizeof(*o));
+    o->pos.x = 600;
     o->pos.y = (int)(rand() % 500);
     o->radius = 20;
     ll_append(GS->objects, o);
@@ -120,7 +128,7 @@ void resolve_player_collisions(game_state_t *GS) {
             && obj->pos.y > y1 - obj->radius
           )        )
         {
-            GS->life--;
+            GS->life=  obj->type == ennemi ? GS->life-1 : GS->life+1;
             ll_iter_remove(it);
             continue;
         }
@@ -142,7 +150,7 @@ void resolve_bullets_collisions(game_state_t *GS) {
             object_t *bullet = ll_iter_value(it_b);
 
             if(
-                distancePos(bullet->pos, obj->pos) < obj->radius + 5
+                distancePos(bullet->pos, obj->pos) < obj->radius + 5 && obj->type==ennemi
             )
             {
                 GS->score++;
@@ -161,16 +169,18 @@ void update_bullets(game_state_t *GS, unsigned long long delta) {
     if(last_key_pressed == SDLK_SPACE && last_bullet_time > 1000)
     {
         last_bullet_time = 0;
-        bullet_t *b = malloc(sizeof(*b));
+        object_t *b = malloc(sizeof(*b));
         b->pos.x = GS->player_pos.x;
         b->pos.y = GS->player_pos.y;
+        b->type = bullet;
+        b->radius =0;
         ll_append(GS->bullets, b);
     }
 
     for(ll_iter * it = ll_start(GS->bullets);
        it != NULL; it = ll_iter_next(it))
     {
-      bullet_t *bullet = ll_iter_value(it);
+      object_t *bullet = ll_iter_value(it);
       bullet->pos.x += 500*(delta/1000.0);
       if(bullet->pos.x > 600)
       {

@@ -39,7 +39,10 @@ void draw_player(game_state_t *GS)
  * @param obj  l'objet à dessiner
  */
 void draw_object(object_t *obj) {
-  tps_setColor(255,0,0);
+  if(obj->type==ennemi)
+    tps_setColor(255,0,0);
+  else 
+    tps_setColor(0,0,255);
   tps_fillEllipse(obj->pos.x, obj->pos.y, obj->radius,obj->radius);
 }
 void draw_bullet(object_t *obj) {

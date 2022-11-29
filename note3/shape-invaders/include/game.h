@@ -26,17 +26,25 @@ typedef struct position_t {
  * @brief Structure représentant un objet
  * 
  */
+typedef enum type_object {
+  joueur,
+  ennemi,
+  bullet,
+  bonus
+}type_object;
+
 typedef struct object_t {
   /// @brief La position de l'objet à l'écran
   position_t pos;
+  type_object type;
   /// radius of the object
   double radius;
 } object_t;
-
+/*
 typedef struct bullet_t {
   /// @brief La position de l'objet à l'écran
   position_t pos;
-} bullet_t;
+} bullet_t; */
 
 
 

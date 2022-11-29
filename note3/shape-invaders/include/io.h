@@ -26,4 +26,6 @@ int save(game_state_t *GS);
  */
 int load(game_state_t *GS);
 
+void load_Options(game_state_t *GS);
+
 /**@}*/

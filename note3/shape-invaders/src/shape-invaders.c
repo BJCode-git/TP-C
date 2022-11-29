@@ -31,6 +31,9 @@ int main(int argc, char **argv) {
     fprintf(stderr, "Error while load save\n");
     exit(1);
   }
+  else
+    load_Options(&GS);
+  
 
   printf ("difficulty = %d\n", GS.options.difficulty);
   printf ("save_path = %s\n", GS.options.save_path);

@@ -10,6 +10,7 @@
  */
 typedef struct options_t {
     int difficulty; /// the difficulty of the game
+    int initial_life;
     char *save_path; /// the path to the save file to save
     char *load_path; /// the path to the save file to load
     unsigned char is_fixed_x; /// if the x position of the player is fixed
@@ -20,6 +21,9 @@ typedef struct options_t {
  * 
  * @return 0 if everything went well, 1 otherwise
  */
+
+void printhelp(void);
+
 int parse_args(int argc, char **argv, options_t *opt);
 
 /**@}*/

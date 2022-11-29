@@ -117,7 +117,12 @@ int save(game_state_t *GS)
     return 0;
 }
 
+void load_Options(game_state_t *GS){
+    GS->life=GS->options.initial_life;
+}
+
 int load(game_state_t *GS) {
+    
     FILE *in = fopen(GS->options.load_path, "rb");
     
     
