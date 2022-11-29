@@ -38,6 +38,7 @@ int main(int argc, char **argv) {
   printf ("difficulty = %d\n", GS.options.difficulty);
   printf ("save_path = %s\n", GS.options.save_path);
   printf ("isfixedx = %u\n", GS.options.is_fixed_x);
+  printf ("height : %i x width : %i\n", GS.height, GS.width);
 
   
 

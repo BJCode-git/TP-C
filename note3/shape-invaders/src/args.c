@@ -17,11 +17,13 @@ void printhelp(){
 int parse_args(int argc, char **argv, options_t *opt){
 
     opt->difficulty = 1;
-    opt->initial_life = 3 ;
     opt->save_path = NULL;
     opt->load_path = NULL;
     opt->is_fixed_x = 0;
-    opt->triche_active =0;
+
+    opt->initial_life = 3 ;
+    opt->triche_active = 0;
+    opt->wall_pass = 0;
 
   int index;
   int c;
@@ -46,6 +48,8 @@ int parse_args(int argc, char **argv, options_t *opt){
         opt->save_path = optarg; 
         if(strcmp(opt->save_path,"shapeofyou.ed")==0)
           opt->triche_active=1;
+        else if(strcmp(opt->save_path,"pacman")==0)
+          opt->wall_pass=1;
         break;
       case 'l':
         opt->load_path = optarg;

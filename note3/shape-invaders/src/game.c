@@ -82,18 +82,26 @@ void update_player_position(game_state_t *GS, unsigned long long delta) {
   if(GS->player_pos.y < PLAYER_SIZE/2)
   {
     GS->player_pos.y = PLAYER_SIZE/2;
+    if(GS->options.wall_pass)
+      GS->player_pos.y = GS->height -  PLAYER_SIZE/2;
   }
   if(GS->player_pos.x < PLAYER_SIZE/2)
   {
     GS->player_pos.x = PLAYER_SIZE/2;
+    if(GS->options.wall_pass)
+      GS->player_pos.x = GS->width -  PLAYER_SIZE/2;
   }
-  if(GS->player_pos.y > GS->width - PLAYER_SIZE/2)
+  if(GS->player_pos.x > GS->width - PLAYER_SIZE/2)
   {
-    GS->player_pos.y = GS->width - PLAYER_SIZE/2;
+    GS->player_pos.x = GS->width - PLAYER_SIZE/2;
+    if(GS->options.wall_pass)
+      GS->player_pos.x = PLAYER_SIZE/2;
   }
   if(GS->player_pos.y > GS->height - PLAYER_SIZE/2)
   {
     GS->player_pos.y = GS->height - PLAYER_SIZE/2;
+    if(GS->options.wall_pass)
+      GS->player_pos.y = PLAYER_SIZE/2;
   }
 }
 
